@@ -1,0 +1,838 @@
+<!doctype html>
+<!--
+  KNOWLEDGE MAP — results / assumptions / methods for a research field.
+  Single file, no dependencies, no backend.
+
+  DEPLOY: upload this file anywhere on your site (e.g. /kmap-a8f3.html) and don't link to it.
+          The noindex meta tag keeps search engines away. An unlisted URL is NOT access control:
+          anyone with the link can open it. Use your host's password protection if that matters.
+
+  DATA:   Everything you add is saved in this browser (localStorage). Use Export to download a
+          JSON backup and Import to restore it or move it to another device.
+          Optional: set CONFIG.loadUrl / CONFIG.saveUrl below to a JSON file / endpoint on your
+          own server so the data lives with your site instead of in one browser.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Knowledge Map</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1c1a;--muted:#6a6a64;--line:#dedcd5;--soft:#efeee9;--accent:#2f5fd0;--up:#00a3c4;--down:#f2a900;--bad:#d03a3a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#9a9990;--line:#34342f;--soft:#2a2a27;--accent:#7aa2ff}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--bad)}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+textarea{width:100%;resize:vertical}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.bar,.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.title{font-size:16px;font-weight:600;border:1px solid transparent;background:transparent;min-width:180px;max-width:340px}
+.title:hover,.title:focus{border-color:var(--line);background:var(--panel)}
+.tabs{display:flex;gap:2px;background:var(--soft);padding:2px;border-radius:8px}
+.tabs button{border:0;background:transparent;padding:4px 12px}
+.tabs button.on{background:var(--panel);box-shadow:0 0 0 1px var(--line);font-weight:600}
+.sp{flex:1}
+.filters{font-size:13px;color:var(--muted)}
+.filters label{display:flex;align-items:center;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:12px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip:not(.on){opacity:.45}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 370px}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+.view{display:none;position:absolute;inset:0;overflow:auto}
+.view.active{display:block}
+#v-graph{overflow:hidden}
+svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.legend{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--muted);max-width:300px;pointer-events:none}
+.legend div{margin:2px 0;display:flex;align-items:center;gap:6px}
+.legend svg{width:26px;height:12px;cursor:default;flex:none}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px}
+aside h2{margin:6px 0 4px;font-size:17px;line-height:1.25}
+aside h3{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;color:#fff}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.val{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:4px 8px;border-radius:6px;margin:6px 0;display:block}
+.desc{white-space:pre-wrap;margin:8px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.conn{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line)}
+.conn .rel{color:var(--muted);font-size:12px;white-space:nowrap}
+.conn .x{margin-left:auto;border:0;background:none;color:var(--muted);padding:0 4px}
+.grp{margin:4px 0;font-size:13px}
+form label{display:block;margin:8px 0;font-size:12px;color:var(--muted)}
+form label input,form label select{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:14px}
+form label textarea{margin-top:3px;color:var(--ink)}
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lf input{grid-column:1/-1}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+.node{cursor:pointer}
+.node .body{stroke:var(--ink);stroke-width:1.5}
+.node .halo{stroke-width:3.5;opacity:0}
+.node.sel .halo{stroke:var(--ink);opacity:1}
+.node.up .halo{stroke:var(--up);opacity:1}
+.node.down .halo{stroke:var(--down);opacity:1}
+.node.dim{opacity:.14}
+.nlabel{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.edge line{stroke-opacity:.6;stroke-width:1.5}
+.edge.hi line{stroke-opacity:1;stroke-width:2.4}
+.edge.dim{opacity:.06}
+.elabel{font-size:10px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:3px;display:none;pointer-events:none}
+.pad{padding:16px 18px;max-width:1100px}
+table{border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);position:sticky;top:0}
+tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tbl th[data-sort]{cursor:pointer}
+.mx td{text-align:center;min-width:30px;padding:2px 4px}
+.mx th.vh{height:210px;vertical-align:bottom;padding:4px 2px;min-width:30px}
+.mx th.vh div{writing-mode:vertical-rl;transform:rotate(180deg);max-height:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0 auto}
+.mx th.rh{text-align:left;max-width:300px;position:sticky;left:0;z-index:1}
+.mx td.c{color:var(--accent);font-size:15px}
+.ins section{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.ins h3{margin:0 0 2px;font-size:15px}
+.ins p.why{margin:0 0 8px;color:var(--muted);font-size:13px}
+.ins li{margin:4px 0}
+.tag{font-size:11px;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+@media(max-width:860px){body{height:auto;min-height:100%}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <input id="mapTitle" class="title" aria-label="Map title" placeholder="Map title">
+  <nav class="tabs" id="tabs">
+    <button data-view="graph" class="on">Graph</button>
+    <button data-view="matrix">Matrix</button>
+    <button data-view="table">Table</button>
+    <button data-view="insights">Insights</button>
+  </nav>
+  <button class="primary" id="btnAdd">+ Add node</button>
+  <span class="sp"></span>
+  <span class="muted" id="counts"></span>
+  <button id="btnExport" title="Download JSON backup">Export</button>
+  <button id="btnImport" title="Load a JSON export">Import</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  <button id="btnReset" title="Replace everything with the early-universe example">Load example</button>
+  <button id="btnClear" class="danger" title="Delete everything">Clear</button>
+</header>
+
+<div class="filters">
+  <input id="q" type="search" placeholder="Search title, value, notes…" style="min-width:210px">
+  <span id="typeChips"></span>
+  <select id="domainSel" aria-label="Domain filter"></select>
+  <label class="gonly">Highlight
+    <select id="hlSel">
+      <option value="both">relies on + breaks if it fails</option>
+      <option value="up">relies on (backtrack)</option>
+      <option value="down">breaks if it fails (forward)</option>
+      <option value="none">selection &amp; neighbours</option>
+    </select>
+  </label>
+  <label class="gonly">Size by
+    <select id="sizeSel">
+      <option value="impact">downstream impact</option>
+      <option value="degree">number of links</option>
+      <option value="uniform">uniform</option>
+    </select>
+  </label>
+  <button class="gonly" id="btnFit">Fit</button>
+  <button class="gonly" id="btnShake">Re-layout</button>
+</div>
+
+<main>
+  <section id="stage">
+    <div class="view active" id="v-graph">
+      <svg id="svg"><defs id="defs"></defs><g id="vp"><g id="edges"></g><g id="nodes"></g></g></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="view" id="v-matrix"></div>
+    <div class="view" id="v-table"></div>
+    <div class="view" id="v-insights"></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------------ config */
+const CONFIG = {
+  storageKey: 'kmap.earlyUniverse.v1',   // change per field if you host several maps on one domain
+  loadUrl: '',                            // optional: URL returning the JSON (checked first)
+  saveUrl: ''                             // optional: URL that accepts POSTed JSON after every change
+};
+
+/* ------------------------------------------------------------- vocabulary */
+const TYPES = {
+  result:     {label:'Result',        color:'#378ADD'},
+  assumption: {label:'Assumption',    color:'#D85A30'},
+  method:     {label:'Method',        color:'#1D9E75'},
+  model:      {label:'Model',         color:'#7F77DD'},
+  question:   {label:'Open question', color:'#D4537E'},
+  source:     {label:'Source',        color:'#888780'}
+};
+const TYPE_ORDER = ['assumption','method','model','result','question','source'];
+
+/* dep = "from relies on to" (used for backtracking and impact analysis) */
+const RELS = {
+  'valid-under':    {label:'valid under',     from:['result'],                    to:['assumption','model'], dep:true,  color:'#6c8fd0'},
+  'derived-from':   {label:'derived from',    from:['result'],                    to:['method'],             dep:true,  color:'#3aa88a'},
+  'depends-on':     {label:'depends on',      from:['method'],                    to:['assumption','model'], dep:true,  color:'#3aa88a'},
+  'requires':       {label:'requires',        from:['model'],                     to:['assumption'],         dep:true,  color:'#8a82dd'},
+  'predicts':       {label:'predicts',        from:['model'],                     to:['result'],             dep:false, color:'#8a82dd'},
+  'tests':          {label:'tests / supports',from:['result','method'],           to:['assumption'],         dep:false, color:'#d8a02f'},
+  'in-tension-with':{label:'in tension with', from:['result','model','method'],   to:['result','model','method'], dep:false, sym:true, color:'#d03a3a'},
+  'raises':         {label:'raises',          from:['result'],                    to:['question'],           dep:false, color:'#d4537e'},
+  'addresses':      {label:'addresses',       from:['model'],                     to:['question'],           dep:false, color:'#d4537e'},
+  'cited-in':       {label:'cited in',        from:['result','method','model','assumption'], to:['source'],  dep:false, color:'#9a9990'}
+};
+
+const STATUS = {
+  '':               {label:'—',                           dash:''},
+  'measured':       {label:'measured (direct data)',      dash:''},
+  'inferred':       {label:'inferred (data + analysis)',  dash:'5 3'},
+  'model-dependent':{label:'model-dependent',             dash:'2 3'},
+  'well-tested':    {label:'well tested',                 dash:''},
+  'partial':        {label:'partially tested',            dash:'5 3'},
+  'untested':       {label:'untested / extrapolated',     dash:'1.5 3.5'},
+  'speculative':    {label:'speculative',                 dash:'1.5 3.5'}
+};
+
+const HINTS = {
+  result:'What is claimed, in what regime, at what confidence. Note whether this is data or a model inference.',
+  assumption:'What is assumed, why it is believed, and what changes if it is false.',
+  method:'Procedure, instrument or survey, and known systematics or calibrations.',
+  model:'What the framework says, its free parameters, and what it explains.',
+  question:'What is unexplained or in tension, and who disagrees about it.',
+  source:'Authors, year, arXiv/DOI, and what it contributes.'
+};
+
+/* ------------------------------------------------------------------ seed */
+function seed(){
+  const N=(id,type,title,o)=>{o=o||{};return {id,type,title,desc:o.d||'',value:o.v||'',status:o.s||'',domain:o.dom||'cosmology',source:o.src||''};};
+  const nodes=[
+    /* assumptions */
+    N('a_cp','assumption','Cosmological principle (homogeneity & isotropy)',{s:'partial',d:'The universe is statistically homogeneous and isotropic on large scales, so an FLRW metric applies.\nIf false: distance–redshift relations, BAO and the meaning of a single H₀ all change.'}),
+    N('a_gr','assumption','GR valid on cosmological scales',{s:'partial',dom:'gravity',d:'Einstein gravity governs expansion and perturbation growth from the early universe to today. Precisely tested in the Solar System and strong fields; extrapolated to Gpc scales.\nIf false: growth history, lensing and every CMB-to-late-time inference shift.'}),
+    N('a_sm','assumption','Standard Model content, no extra light relics',{s:'partial',dom:'particle',d:'Only known particles (N_eff ≈ 3.04) set the radiation density before recombination.\nIf false: expansion rate at BBN and at recombination changes, moving the sound horizon.'}),
+    N('a_adiab','assumption','Adiabatic, near-Gaussian primordial perturbations',{s:'partial',d:'Initial fluctuations are adiabatic with near-Gaussian statistics.\nIf false: acoustic peak structure and parameter degeneracies change.'}),
+    N('a_cdm','assumption','Dark matter is cold and collisionless',{s:'partial',dom:'particle',d:'DM has negligible thermal velocity and no significant self-interaction or coupling to photons.\nIf false: small-scale structure and the matter power spectrum shape change.'}),
+    N('a_therm','assumption','Standard thermal history (radiation domination, no entropy injection)',{s:'partial',d:'Thermal equilibrium and radiation domination from reheating to BBN; no entropy injection between BBN and recombination.\nDirectly probed only for T ≲ MeV; earlier epochs are extrapolation.'}),
+    N('a_const','assumption','Fundamental constants fixed over cosmic time',{s:'partial',dom:'particle',d:'α, G, particle masses and so on are the same at recombination and BBN as today.'}),
+    N('a_recomb','assumption','Standard recombination (no exotic energy injection)',{s:'partial',d:'Hydrogen and helium recombine as in standard atomic physics, with no extra ionizing or heating sources.'}),
+    N('a_lambda','assumption','Dark energy is a cosmological constant (w = −1)',{s:'partial',d:'Late-time acceleration comes from a constant vacuum energy.\nIf false: CMB-to-today extrapolations and curvature constraints shift.'}),
+    N('a_ladder','assumption','Distance-ladder calibrators are universal',{s:'partial',dom:'astrophysics',d:'Cepheid period–luminosity, TRGB and SN Ia standardisation behave identically in anchor galaxies and in the Hubble flow.\nIf false: local H₀ is biased.'}),
+    N('a_bbnnet','assumption','Laboratory nuclear reaction rates are complete and correct',{s:'partial',dom:'nuclear',d:'The BBN network uses measured cross-sections with no missing resonances or channels.'}),
+    N('a_pristine','assumption','Observed gas is near-primordial',{s:'partial',dom:'astrophysics',d:'Quasar absorbers and metal-poor HII regions have negligible stellar processing, so abundances reflect BBN after small corrections.'}),
+    /* methods */
+    N('m_cmb','method','CMB temperature, polarization & lensing spectra',{d:'Satellite maps (WMAP, Planck) and ground-based B-mode experiments (BICEP/Keck), fit with a Boltzmann code.\nSystematics: foregrounds, beam and calibration, optical depth at low ℓ.'}),
+    N('m_bao','method','BAO standard ruler',{d:'Acoustic peak in galaxy clustering (BOSS, eBOSS, DESI) used as a ruler whose physical size is the sound horizon at the drag epoch.'}),
+    N('m_ladder','method','Cepheid–SN Ia distance ladder',{dom:'astrophysics',d:'Geometric anchors → Cepheids / TRGB → Type Ia supernovae in the Hubble flow.\nSystematics: crowding, extinction, metallicity, SN host-mass step.'}),
+    N('m_abund','method','Primordial abundance measurements',{dom:'astrophysics',d:'D/H in damped Lyα absorbers toward quasars; ⁴He in metal-poor HII regions; ⁷Li in halo stars.\nSystematics: chemical-evolution corrections, stellar depletion.'}),
+    N('m_wl','method','Weak gravitational lensing surveys',{dom:'astrophysics',d:'Galaxy-shape shear (KiDS, DES, HSC) → matter clustering amplitude.\nSystematics: photo-z calibration, intrinsic alignments, baryonic feedback.'}),
+    /* models */
+    N('mo_lcdm','model','ΛCDM',{d:'Six-parameter flat model: baryons, cold dark matter, Λ, an adiabatic power-law primordial spectrum, standard thermal history.'}),
+    N('mo_bbn','model','Standard Big Bang nucleosynthesis',{dom:'nuclear',d:'Light-element production in the first ~20 minutes, with the baryon-to-photon ratio η as the only free parameter.'}),
+    N('mo_infl','model','Single-field slow-roll inflation',{d:'Early accelerated expansion seeding nearly scale-invariant adiabatic perturbations. Predicts nₛ slightly below 1 and a tensor amplitude r tied to the energy scale.'}),
+    N('mo_ede','model','Early dark energy (proposed)',{s:'speculative',d:'A transient energy component before recombination that shrinks the sound horizon and raises CMB-inferred H₀.\nRelaxes the standard pre-recombination expansion history. Constrained by CMB and large-scale-structure data.'}),
+    /* results */
+    N('r_h0_cmb','result','H₀ from CMB (ΛCDM fit)',{s:'model-dependent',v:'67.4 ± 0.5 km s⁻¹ Mpc⁻¹',d:'Inferred, not measured directly: the CMB fixes the angular acoustic scale and sound horizon; H₀ follows after assuming ΛCDM.',src:'Planck 2018 VI'}),
+    N('r_h0_loc','result','H₀ from distance ladder',{s:'measured',v:'73.04 ± 1.04 km s⁻¹ Mpc⁻¹',d:'Direct local measurement of the expansion rate via calibrated standard candles; assumes no cosmological model.',src:'Riess et al. 2022'}),
+    N('r_ns','result','Scalar spectral index nₛ',{s:'inferred',v:'0.965 ± 0.004',src:'Planck 2018 VI'}),
+    N('r_r','result','Tensor-to-scalar ratio r',{s:'inferred',v:'< 0.036 (95% CL)',d:'Non-detection of primordial B-modes; constrains the energy scale of inflation.',src:'BICEP/Keck + Planck + WMAP 2021'}),
+    N('r_omk','result','Spatial curvature Ωₖ',{s:'inferred',v:'≈ 0.001 ± 0.002 (CMB + BAO)',d:'Consistent with flat. The bound assumes w = −1; it relaxes when dark energy is allowed to vary.'}),
+    N('r_neff','result','Effective number of neutrino species N_eff',{s:'inferred',v:'2.99 ± 0.17 (68%)',d:'Fit in a ΛCDM + N_eff extension, which deliberately relaxes the "no extra light relics" assumption, so this result tests it instead of relying on it.'}),
+    N('r_omb','result','Baryon density Ωb h²',{s:'inferred',v:'0.0224 ± 0.0001',d:'From the relative heights of acoustic peaks.'}),
+    N('r_dh','result','Primordial deuterium D/H',{s:'measured',dom:'astrophysics',v:'(2.527 ± 0.030) × 10⁻⁵',src:'Cooke et al. 2018'}),
+    N('r_eta','result','Baryon-to-photon ratio η from BBN',{s:'inferred',dom:'nuclear',v:'≈ 6.1 × 10⁻¹⁰',d:'Fixed by D/H within standard BBN. Agrees with the CMB-derived value, a consistency check between minutes after the Big Bang and recombination.'}),
+    N('r_li','result','⁷Li abundance',{s:'measured',dom:'astrophysics',v:'observed ≈ 1.6 × 10⁻¹⁰ vs predicted ≈ 5 × 10⁻¹⁰ (Li/H)',d:'Observed Spite-plateau lithium is about three times below the standard-BBN prediction.'}),
+    N('r_s8c','result','S₈ from CMB (ΛCDM extrapolation)',{s:'model-dependent',v:'≈ 0.83 ± 0.01',d:'Clustering amplitude predicted today from early-universe data assuming ΛCDM.'}),
+    N('r_s8w','result','S₈ from weak lensing',{s:'inferred',dom:'astrophysics',v:'≈ 0.77 ± 0.02 (KiDS-1000, DES Y3)',d:'Newer analyses sit closer to the CMB value. Check current status before relying on this.'}),
+    N('r_mnu','result','Neutrino mass sum Σmν',{s:'inferred',dom:'particle',v:'< 0.12 eV (95%, Planck + BAO)',d:'Cosmological bound assuming ΛCDM. Newer BAO data push it lower, close to the oscillation minimum (~0.06 eV).'}),
+    /* open questions */
+    N('q_h0','question','Hubble tension',{d:'CMB + ΛCDM and the local distance ladder disagree on H₀ at roughly 5σ. Candidates: unaccounted systematics in either chain, or new physics before recombination or in the late-time expansion.'}),
+    N('q_li','question','Cosmological lithium problem',{dom:'nuclear',d:'Observed ⁷Li is well below the BBN prediction while D and ⁴He agree. Candidates: stellar depletion, missing nuclear reactions, new physics during BBN.'}),
+    N('q_s8','question','S₈ tension',{d:'Low-redshift clustering from weak lensing came out lower than the CMB extrapolation. The significance has varied between surveys.'}),
+    N('q_baryo','question','Origin of the baryon asymmetry',{dom:'particle',d:'η is a measured input; no accepted mechanism produces it within the Standard Model.'}),
+    /* sources */
+    N('s_planck','source','Planck 2018 results. VI. Cosmological parameters',{d:'arXiv:1807.06209'}),
+    N('s_riess','source','Riess et al. 2022 (SH0ES)',{d:'arXiv:2112.04510',dom:'astrophysics'}),
+    N('s_cooke','source','Cooke et al. 2018, primordial deuterium',{d:'arXiv:1710.11129',dom:'astrophysics'}),
+    N('s_bk','source','BICEP/Keck + Planck + WMAP 2021',{d:'arXiv:2110.00483'})
+  ];
+  let k=0; const links=[]; const L=(f,t,to)=>links.push({id:'l'+(++k),from:f,type:t,to});
+  ['a_cp','a_gr','a_sm','a_cdm','a_adiab','a_lambda','a_therm'].forEach(a=>L('mo_lcdm','requires',a));
+  ['a_sm','a_therm','a_bbnnet','a_const'].forEach(a=>L('mo_bbn','requires',a));
+  L('mo_infl','requires','a_gr'); L('mo_ede','requires','a_gr'); L('mo_ede','requires','a_cp');
+  ['a_recomb','a_gr','a_cp','a_const'].forEach(a=>L('m_cmb','depends-on',a));
+  ['a_cp','a_sm','a_recomb'].forEach(a=>L('m_bao','depends-on',a));
+  L('m_ladder','depends-on','a_ladder'); L('m_abund','depends-on','a_pristine');
+  L('m_wl','depends-on','a_gr'); L('m_wl','depends-on','a_cp');
+  L('r_h0_cmb','valid-under','mo_lcdm'); L('r_h0_cmb','derived-from','m_cmb');
+  L('r_h0_loc','derived-from','m_ladder');
+  L('r_ns','valid-under','mo_lcdm'); L('r_ns','derived-from','m_cmb');
+  L('r_r','valid-under','mo_lcdm'); L('r_r','derived-from','m_cmb');
+  L('r_omk','valid-under','a_lambda'); L('r_omk','derived-from','m_cmb'); L('r_omk','derived-from','m_bao');
+  ['a_adiab','a_lambda','a_cdm'].forEach(a=>L('r_neff','valid-under',a));
+  L('r_neff','derived-from','m_cmb'); L('r_neff','derived-from','m_bao'); L('r_neff','tests','a_sm');
+  L('r_omb','valid-under','mo_lcdm'); L('r_omb','derived-from','m_cmb'); L('r_omb','tests','a_therm');
+  L('r_dh','derived-from','m_abund');
+  L('r_eta','valid-under','mo_bbn'); L('r_eta','derived-from','m_abund'); L('r_eta','tests','a_therm'); L('r_eta','raises','q_baryo');
+  L('r_li','valid-under','mo_bbn'); L('r_li','derived-from','m_abund'); L('r_li','raises','q_li'); L('r_li','in-tension-with','mo_bbn');
+  L('r_s8c','valid-under','mo_lcdm'); L('r_s8c','derived-from','m_cmb'); L('r_s8c','raises','q_s8');
+  L('r_s8w','derived-from','m_wl'); L('r_s8w','raises','q_s8'); L('r_s8w','in-tension-with','r_s8c');
+  L('r_mnu','valid-under','mo_lcdm'); L('r_mnu','derived-from','m_cmb'); L('r_mnu','derived-from','m_bao');
+  L('r_h0_cmb','in-tension-with','r_h0_loc'); L('r_h0_cmb','raises','q_h0'); L('r_h0_loc','raises','q_h0');
+  L('mo_infl','predicts','r_ns'); L('mo_infl','predicts','r_r'); L('mo_ede','addresses','q_h0');
+  ['r_h0_cmb','r_ns','r_omk','r_neff','r_omb','r_s8c','r_mnu'].forEach(r=>L(r,'cited-in','s_planck'));
+  L('r_h0_loc','cited-in','s_riess'); L('r_dh','cited-in','s_cooke'); L('r_r','cited-in','s_bk');
+  return {meta:{title:'Early-universe cosmology'},nodes,links};
+}
+
+/* ----------------------------------------------------------------- state */
+let S={meta:{title:''},nodes:[],links:[]};
+const ui={view:'graph',sel:null,editing:null,newType:'result',hl:'both',size:'impact',q:'',domain:'',
+          types:new Set(Object.keys(TYPES)),sort:{key:'type',dir:1},mxRows:'result'};
+const $=(s,el)=>(el||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const trunc=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const uid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const byId=id=>S.nodes.find(n=>n.id===id);
+const visible=n=>ui.types.has(n.type)&&(!ui.domain||n.domain===ui.domain);
+const matches=(n,q)=>(n.title+' '+(n.desc||'')+' '+(n.value||'')+' '+(n.source||'')+' '+(n.domain||'')).toLowerCase().includes(q);
+
+/* ---------------------------------------------------------- dependencies */
+let _idx=null;
+const invalidate=()=>{_idx=null;};
+function idx(){
+  if(_idx)return _idx;
+  const I={up:new Map(),down:new Map(),deg:new Map(),mu:new Map(),md:new Map()};
+  S.nodes.forEach(n=>{I.up.set(n.id,[]);I.down.set(n.id,[]);I.deg.set(n.id,0);});
+  S.links.forEach(l=>{
+    if(I.deg.has(l.from))I.deg.set(l.from,I.deg.get(l.from)+1);
+    if(I.deg.has(l.to))I.deg.set(l.to,I.deg.get(l.to)+1);
+    if(RELS[l.type]&&RELS[l.type].dep&&I.up.has(l.from)&&I.down.has(l.to)){I.up.get(l.from).push(l.to);I.down.get(l.to).push(l.from);}
+  });
+  return (_idx=I);
+}
+function reach(id,adj){
+  const seen=new Set(),st=[id];
+  while(st.length){const x=st.pop();for(const y of (adj.get(x)||[]))if(y!==id&&!seen.has(y)){seen.add(y);st.push(y);}}
+  return seen;
+}
+function upSet(id){const I=idx();if(!I.mu.has(id))I.mu.set(id,reach(id,I.up));return I.mu.get(id);}     // what id relies on
+function downSet(id){const I=idx();if(!I.md.has(id))I.md.set(id,reach(id,I.down));return I.md.get(id);} // what relies on id
+const degOf=id=>idx().deg.get(id)||0;
+function neighbours(id){const s=new Set();S.links.forEach(l=>{if(l.from===id)s.add(l.to);if(l.to===id)s.add(l.from);});return s;}
+
+/* ------------------------------------------------------------ persistence */
+let saveT=0;
+function save(){
+  try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(S));}catch(e){}
+  if(CONFIG.saveUrl){try{fetch(CONFIG.saveUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).catch(function(){});}catch(e){}}
+}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,600);}
+function sanitize(d){
+  const out={meta:{title:(d&&d.meta&&d.meta.title)||''},nodes:[],links:[]};
+  const ids=new Set();
+  (d&&d.nodes||[]).forEach(n=>{
+    if(!n||!n.id||!TYPES[n.type]||!n.title||ids.has(n.id))return;ids.add(n.id);
+    out.nodes.push({id:String(n.id),type:n.type,title:String(n.title),desc:n.desc||'',value:n.value||'',status:STATUS[n.status]?n.status:'',
+      domain:n.domain||'',source:n.source||'',x:isFinite(n.x)?+n.x:undefined,y:isFinite(n.y)?+n.y:undefined});
+  });
+  const seen=new Set();let k=0;
+  (d&&d.links||[]).forEach(l=>{
+    if(!l||!RELS[l.type]||!ids.has(l.from)||!ids.has(l.to))return;
+    const key=l.from+'|'+l.type+'|'+l.to;if(seen.has(key))return;seen.add(key);
+    out.links.push({id:l.id||('l'+Date.now().toString(36)+(k++)),from:l.from,type:l.type,to:l.to});
+  });
+  return out;
+}
+async function load(){
+  if(CONFIG.loadUrl){try{const r=await fetch(CONFIG.loadUrl,{cache:'no-store'});if(r.ok){S=sanitize(await r.json());return;}}catch(e){}}
+  try{const raw=localStorage.getItem(CONFIG.storageKey);if(raw){S=sanitize(JSON.parse(raw));return;}}catch(e){}
+  S=sanitize(seed());
+}
+
+/* ------------------------------------------------------------------ graph */
+const NS='http://www.w3.org/2000/svg';
+const svg=$('#svg'),vp=$('#vp'),gE=$('#edges'),gN=$('#nodes');
+const view={x:0,y:0,k:1};
+const els={nodes:new Map(),edges:[]};
+const sim={alpha:0,raf:0,drag:null};
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function buildDefs(){
+  const defs=$('#defs');defs.textContent='';
+  Object.keys(RELS).forEach(k=>{
+    if(RELS[k].sym)return;
+    const m=mk('marker',{id:'ar-'+k,markerWidth:9,markerHeight:9,refX:9,refY:4.5,orient:'auto',markerUnits:'userSpaceOnUse'},defs);
+    mk('path',{d:'M0,0 L9,4.5 L0,9 z',fill:RELS[k].color},m);
+  });
+}
+function radius(n){
+  if(ui.size==='uniform')return 11;
+  if(ui.size==='degree')return 8+Math.min(14,degOf(n.id)*1.5);
+  return 8+Math.min(22,Math.sqrt(downSet(n.id).size)*4.5);
+}
+function ensurePositions(){
+  let fresh=false;const R=TYPE_ORDER.length;
+  S.nodes.forEach(n=>{
+    if(isFinite(n.x)&&isFinite(n.y))return;fresh=true;
+    const a=(TYPE_ORDER.indexOf(n.type)/R)*Math.PI*2+Math.random()*.8,r=160+Math.random()*180;
+    n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;
+  });
+  return fresh;
+}
+function step(alpha){
+  const ns=S.nodes.filter(visible),m=new Map(ns.map(n=>[n.id,n])),F=new Map(ns.map(n=>[n.id,[0,0]]));
+  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+    const a=ns[i],b=ns[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+    if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1;}
+    if(d2>360000)continue;
+    const d=Math.sqrt(d2),f=9500/d2,fx=dx/d*f,fy=dy/d*f,A=F.get(a.id),B=F.get(b.id);
+    A[0]+=fx;A[1]+=fy;B[0]-=fx;B[1]-=fy;
+  }
+  S.links.forEach(l=>{
+    const a=m.get(l.from),b=m.get(l.to);if(!a||!b)return;
+    const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-150)*0.05,fx=dx/d*f,fy=dy/d*f,A=F.get(a.id),B=F.get(b.id);
+    A[0]+=fx;A[1]+=fy;B[0]-=fx;B[1]-=fy;
+  });
+  ns.forEach(n=>{
+    if(sim.drag&&sim.drag.id===n.id)return;
+    const f=F.get(n.id);f[0]-=n.x*0.012;f[1]-=n.y*0.012;
+    n.x+=clamp(f[0]*alpha,-30,30);n.y+=clamp(f[1]*alpha,-30,30);
+  });
+}
+function prewarm(){for(let i=0;i<300;i++)step(Math.max(.05,1-i/300));}
+function startSim(a){sim.alpha=Math.max(sim.alpha,a);if(!sim.raf)sim.raf=requestAnimationFrame(loop);}
+function loop(){
+  sim.raf=0;step(sim.alpha);place();sim.alpha*=.985;
+  if(sim.alpha>.02)sim.raf=requestAnimationFrame(loop);else saveSoon();
+}
+function buildGraph(){
+  gE.textContent='';gN.textContent='';els.nodes=new Map();els.edges=[];
+  const vis=S.nodes.filter(visible),vs=new Set(vis.map(n=>n.id));
+  S.links.forEach(l=>{
+    if(!vs.has(l.from)||!vs.has(l.to))return;const R=RELS[l.type];if(!R)return;
+    const g=mk('g',{'class':'edge'},gE),line=mk('line',{stroke:R.color},g);
+    if(R.sym)line.setAttribute('stroke-dasharray','6 4');else line.setAttribute('marker-end','url(#ar-'+l.type+')');
+    const t=mk('text',{'class':'elabel','text-anchor':'middle'},g);t.textContent=R.label;
+    els.edges.push({l,g,line,t});
+  });
+  vis.forEach(n=>{
+    const r=radius(n),g=mk('g',{'class':'node','data-id':n.id},gN);
+    const halo=mk('circle',{'class':'halo',r:r+5,fill:'none'},g);
+    const c=mk('circle',{'class':'body',r:r,fill:TYPES[n.type].color},g);
+    const dash=(STATUS[n.status]||{}).dash;if(dash)c.setAttribute('stroke-dasharray',dash);
+    const t=mk('text',{'class':'nlabel',y:r+13,'text-anchor':'middle'},g);t.textContent=trunc(n.title,32);
+    const ti=mk('title',{},g);ti.textContent=TYPES[n.type].label+': '+n.title+(n.value?'\n'+n.value:'');
+    els.nodes.set(n.id,{n,g,halo,r});
+  });
+}
+function place(){
+  els.nodes.forEach(o=>o.g.setAttribute('transform','translate('+o.n.x.toFixed(1)+','+o.n.y.toFixed(1)+')'));
+  els.edges.forEach(e=>{
+    const a=els.nodes.get(e.l.from),b=els.nodes.get(e.l.to);if(!a||!b)return;
+    let dx=b.n.x-a.n.x,dy=b.n.y-a.n.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+    e.line.setAttribute('x1',a.n.x+dx*(a.r+2));e.line.setAttribute('y1',a.n.y+dy*(a.r+2));
+    e.line.setAttribute('x2',b.n.x-dx*(b.r+3));e.line.setAttribute('y2',b.n.y-dy*(b.r+3));
+    e.t.setAttribute('x',(a.n.x+b.n.x)/2);e.t.setAttribute('y',(a.n.y+b.n.y)/2-3);
+  });
+}
+function paint(){
+  const sel=ui.sel&&byId(ui.sel)?ui.sel:null;
+  let U=new Set(),D=new Set(),inv=new Set();
+  if(sel){
+    inv.add(sel);
+    if(ui.hl==='none')neighbours(sel).forEach(x=>inv.add(x));
+    else{
+      if(ui.hl==='up'||ui.hl==='both')U=upSet(sel);
+      if(ui.hl==='down'||ui.hl==='both')D=downSet(sel);
+      U.forEach(x=>inv.add(x));D.forEach(x=>inv.add(x));
+    }
+  }
+  const q=ui.q.trim().toLowerCase();
+  els.nodes.forEach((o,id)=>{
+    let dim=!!sel&&!inv.has(id);
+    if(q&&!matches(o.n,q))dim=true;
+    o.g.classList.toggle('dim',dim);o.g.classList.toggle('sel',id===sel);
+    o.g.classList.toggle('up',id!==sel&&U.has(id));o.g.classList.toggle('down',id!==sel&&D.has(id)&&!U.has(id));
+  });
+  els.edges.forEach(e=>{
+    const on=!!sel&&inv.has(e.l.from)&&inv.has(e.l.to)&&(ui.hl!=='none'||e.l.from===sel||e.l.to===sel);
+    e.g.classList.toggle('dim',!!sel&&!on);e.g.classList.toggle('hi',on);
+    e.t.style.display=sel&&(e.l.from===sel||e.l.to===sel)?'block':'none';
+  });
+}
+function applyView(){vp.setAttribute('transform','translate('+view.x+','+view.y+') scale('+view.k+')');}
+function fit(){
+  const ns=S.nodes.filter(visible);if(!ns.length)return;
+  const r=svg.getBoundingClientRect(),w=r.width||800,h=r.height||600,pad=70;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ns.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y);});
+  const k=clamp(Math.min((w-2*pad)/((x1-x0)||1),(h-2*pad)/((y1-y0)||1)),.2,1.4);
+  view.k=k;view.x=w/2-(x0+x1)/2*k;view.y=h/2-(y0+y1)/2*k;applyView();
+}
+const toGraph=(cx,cy)=>{const r=svg.getBoundingClientRect();return{x:(cx-r.left-view.x)/view.k,y:(cy-r.top-view.y)/view.k};};
+let drag=null,pan=null;
+svg.addEventListener('pointerdown',e=>{
+  const ng=e.target.closest&&e.target.closest('.node');
+  try{svg.setPointerCapture(e.pointerId);}catch(_){}
+  if(ng){const n=byId(ng.getAttribute('data-id'));if(!n)return;drag={id:n.id,sx:e.clientX,sy:e.clientY,moved:false};sim.drag=drag;e.preventDefault();}
+  else pan={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false};
+});
+svg.addEventListener('pointermove',e=>{
+  if(drag){
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>3)drag.moved=true;
+    if(drag.moved){const n=byId(drag.id),p=toGraph(e.clientX,e.clientY);n.x=p.x;n.y=p.y;startSim(.25);place();}
+  }else if(pan){
+    if(Math.hypot(e.clientX-pan.sx,e.clientY-pan.sy)>3)pan.moved=true;
+    view.x=pan.vx+e.clientX-pan.sx;view.y=pan.vy+e.clientY-pan.sy;applyView();
+  }
+});
+function endPointer(){
+  if(drag){const d=drag;drag=null;sim.drag=null;if(d.moved)save();else select(d.id);}
+  else if(pan){const p=pan;pan=null;if(!p.moved)select(null);}
+}
+svg.addEventListener('pointerup',endPointer);
+svg.addEventListener('pointercancel',()=>{drag=null;pan=null;sim.drag=null;});
+svg.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k2=clamp(view.k*Math.exp(-e.deltaY*.0015),.15,4);
+  view.x=mx-(mx-view.x)*(k2/view.k);view.y=my-(my-view.y)*(k2/view.k);view.k=k2;applyView();
+},{passive:false});
+
+function buildLegend(){
+  const t=TYPE_ORDER.map(k=>'<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="'+TYPES[k].color+'"/></svg>'+TYPES[k].label+'</div>').join('');
+  const s='<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>solid ring: measured / well tested</div>'+
+          '<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>dashed: inferred / partial</div>'+
+          '<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3"/></svg>dotted: model-dependent / untested</div>'+
+          '<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="none" stroke="#00a3c4" stroke-width="3"/></svg>relies on selection</div>'+
+          '<div><svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="5" fill="none" stroke="#f2a900" stroke-width="3"/></svg>breaks if selection fails</div>'+
+          '<div>Bigger node = more things depend on it</div>';
+  $('#legend').innerHTML=t+s;
+}
+
+/* ------------------------------------------------------------- selection */
+function select(id){
+  ui.sel=id;ui.editing=null;paint();renderPanel();if(ui.view!=='graph')renderStage();
+}
+function changed(){invalidate();save();refresh();}
+
+/* ---------------------------------------------------------------- panel */
+function pill(t){return '<span class="pill" style="background:'+TYPES[t].color+'">'+TYPES[t].label+'</span>';}
+function groupList(set){
+  const g={};set.forEach(id=>{const m=byId(id);if(m)(g[m.type]=g[m.type]||[]).push(m);});
+  const out=TYPE_ORDER.filter(t=>g[t]).map(t=>'<div class="grp"><b>'+TYPES[t].label+'s ('+g[t].length+')</b><br>'+
+    g[t].sort((a,b)=>a.title.localeCompare(b.title)).map(m=>'<a href="#" data-sel="'+esc(m.id)+'">'+esc(trunc(m.title,44))+'</a>').join(' · ')+'</div>').join('');
+  return out||'<div class="muted">none recorded</div>';
+}
+function introHTML(){
+  return '<h2>Start here</h2><p class="muted">Click a node to inspect it. Select an assumption to see everything that breaks if it fails. Select a result to trace what it quietly relies on.</p>'+
+  '<h3>Add</h3><div class="row">'+TYPE_ORDER.map(t=>'<button data-act="newtype" data-t="'+t+'">+ '+TYPES[t].label+'</button>').join('')+'</div>'+
+  '<h3>How to fill it in</h3><ol style="padding-left:18px;margin:0"><li>Add a <b>Result</b>, then link it to the <b>Method</b> it came from (derived from) and the <b>Assumptions</b> or <b>Model</b> it holds under (valid under).</li>'+
+  '<li>For each Method, record what it depends on. Calibrations hide assumptions.</li>'+
+  '<li>Whenever a paper says "we assume…", make it an Assumption node.</li>'+
+  '<li>Mark which results <b>test</b> an assumption, so untested ones show up in Insights.</li>'+
+  '<li>Link disagreements with <b>in tension with</b>.</li></ol>'+
+  '<h3>Starter data</h3><p class="muted">The cosmology example is deliberately incomplete and illustrative. Check numbers against the cited papers. Insights reflect only what is in the map, so gaps there are prompts to add links, not findings about nature.</p>';
+}
+function detailHTML(n){
+  const out=[],inc=[];
+  S.links.forEach(l=>{
+    const R=RELS[l.type];if(!R)return;
+    if(l.from===n.id){const o=byId(l.to);if(o)out.push('<div class="conn"><span class="rel">'+R.label+'</span><a href="#" data-sel="'+esc(o.id)+'">'+esc(trunc(o.title,40))+'</a><span class="tag">'+TYPES[o.type].label+'</span><button class="x" title="Remove link" data-act="unlink" data-lid="'+esc(l.id)+'">×</button></div>');}
+    else if(l.to===n.id){const o=byId(l.from);if(o){
+      inc.push(R.sym?'<div class="conn"><span class="rel">'+R.label+'</span><a href="#" data-sel="'+esc(o.id)+'">'+esc(trunc(o.title,40))+'</a><span class="tag">'+TYPES[o.type].label+'</span><button class="x" title="Remove link" data-act="unlink" data-lid="'+esc(l.id)+'">×</button></div>'
+      :'<div class="conn"><a href="#" data-sel="'+esc(o.id)+'">'+esc(trunc(o.title,34))+'</a><span class="rel">'+R.label+' this</span><span class="tag">'+TYPES[o.type].label+'</span><button class="x" title="Remove link" data-act="unlink" data-lid="'+esc(l.id)+'">×</button></div>');}}
+  });
+  const U=upSet(n.id),D=downSet(n.id);
+  return pill(n.type)+(n.status?' <span class="badge">'+esc(STATUS[n.status].label)+'</span>':'')+(n.domain?' <span class="badge">'+esc(n.domain)+'</span>':'')+
+  '<h2>'+esc(n.title)+'</h2>'+(n.value?'<span class="val">'+esc(n.value)+'</span>':'')+
+  (n.desc?'<div class="desc">'+esc(n.desc)+'</div>':'<div class="muted">No description yet.</div>')+
+  (n.source?'<div class="muted">Source: '+esc(n.source)+'</div>':'')+
+  '<div class="row"><button data-act="edit">Edit</button>'+(ui.view!=='graph'?'<button data-act="ingraph">Show in graph</button>':'')+'<button class="danger" data-act="del">Delete</button></div>'+
+  '<h3>Connections</h3>'+((out.length+inc.length)?out.join('')+inc.join(''):'<div class="muted">No links yet.</div>')+
+  '<form id="linkForm" class="lf" style="margin-top:8px"><select id="lfDir"><option value="out">this node →</option><option value="in">→ this node</option></select><select id="lfRel"></select>'+
+  '<input id="lfTarget" list="lfList" placeholder="Type to search nodes…" autocomplete="off"><datalist id="lfList"></datalist><button class="primary" type="submit">Add link</button><span id="lfMsg" class="muted" style="grid-column:1/-1"></span></form>'+
+  '<h3>Backtrack and impact</h3>'+
+  '<details open><summary style="color:var(--up)">Relies on ('+U.size+')</summary>'+groupList(U)+'</details>'+
+  '<details open><summary style="color:#c98a00">If this fails ('+D.size+' affected)</summary>'+groupList(D)+'</details>';
+}
+function formHTML(){
+  const isNew=ui.editing==='new',n=isNew?{type:ui.newType,title:'',desc:'',value:'',status:'',domain:'',source:''}:byId(ui.editing);
+  if(!n)return '';
+  const doms=[...new Set(S.nodes.map(x=>x.domain).filter(Boolean).concat(['cosmology','particle','nuclear','gravity','astrophysics','condensed matter']))].sort();
+  return '<h2>'+(isNew?'New node':'Edit node')+'</h2><form id="nodeForm">'+
+  '<label>Type<select name="type" id="fType">'+TYPE_ORDER.map(t=>'<option value="'+t+'"'+(t===n.type?' selected':'')+'>'+TYPES[t].label+'</option>').join('')+'</select></label>'+
+  '<label>Title<input name="title" required value="'+esc(n.title)+'"></label>'+
+  '<label id="valLbl">Value ± uncertainty<input name="value" value="'+esc(n.value)+'" placeholder="e.g. 67.4 ± 0.5 km/s/Mpc"></label>'+
+  '<label>Status<select name="status">'+Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===n.status?' selected':'')+'>'+esc(STATUS[k].label)+'</option>').join('')+'</select></label>'+
+  '<label>Domain<input name="domain" list="domList" value="'+esc(n.domain)+'" placeholder="cosmology, condensed matter…"></label><datalist id="domList">'+doms.map(d=>'<option value="'+esc(d)+'">').join('')+'</datalist>'+
+  '<label>Notes<textarea name="desc" id="fDesc" rows="6" placeholder="'+esc(HINTS[n.type])+'">'+esc(n.desc)+'</textarea></label>'+
+  '<label>Reference<input name="source" value="'+esc(n.source)+'" placeholder="arXiv / DOI / dataset"></label>'+
+  '<div class="row"><button class="primary" type="submit">Save</button><button type="button" data-act="cancel">Cancel</button></div></form>';
+}
+function renderPanel(){
+  const p=$('#panel');
+  if(ui.editing){
+    p.innerHTML=formHTML();
+    const f=$('#nodeForm');if(!f){ui.editing=null;return renderPanel();}
+    const syncType=()=>{const t=$('#fType').value;$('#valLbl').style.display=t==='result'?'block':'none';$('#fDesc').placeholder=HINTS[t];};
+    $('#fType').addEventListener('change',syncType);syncType();
+    f.addEventListener('submit',onNodeSubmit);
+    const ti=f.querySelector('[name=title]');if(ti)ti.focus();
+    return;
+  }
+  const n=ui.sel&&byId(ui.sel);
+  if(!n){p.innerHTML=introHTML();return;}
+  p.innerHTML=detailHTML(n);bindLinkForm(n);
+}
+function onNodeSubmit(e){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target)),title=(d.title||'').trim();if(!title)return;
+  const fields={type:d.type,title,desc:d.desc||'',value:d.type==='result'?(d.value||''):'',status:d.status||'',domain:(d.domain||'').trim(),source:d.source||''};
+  if(ui.editing==='new'){
+    const around=ui.sel&&byId(ui.sel);
+    const n=Object.assign({id:uid(),x:(around?around.x:0)+(Math.random()-.5)*120,y:(around?around.y:0)+(Math.random()-.5)*120},fields);
+    S.nodes.push(n);ui.sel=n.id;
+  }else Object.assign(byId(ui.editing),fields);
+  ui.editing=null;changed();startSim(.4);
+}
+function bindLinkForm(n){
+  const dir=$('#lfDir'),rel=$('#lfRel'),tgt=$('#lfTarget'),dl=$('#lfList'),msg=$('#lfMsg');let map=new Map();
+  function fillTargets(){
+    map=new Map();dl.textContent='';tgt.value='';
+    const key=rel.value,R=RELS[key];if(!R)return;
+    const out=dir.value==='out',allowed=out?R.to:R.from;
+    const taken=new Set(S.links.map(l=>l.from+'|'+l.type+'|'+l.to));
+    S.nodes.filter(m=>m.id!==n.id&&allowed.includes(m.type)&&!taken.has((out?n.id:m.id)+'|'+key+'|'+(out?m.id:n.id))&&!(R.sym&&taken.has(m.id+'|'+key+'|'+n.id)))
+      .sort((a,b)=>a.title.localeCompare(b.title)).forEach(m=>{
+        let label=m.title+' · '+TYPES[m.type].label;if(map.has(label))label+=' #'+m.id;
+        map.set(label,m.id);const o=document.createElement('option');o.value=label;dl.appendChild(o);
+      });
+  }
+  function fillRel(){
+    const out=dir.value==='out';
+    const keys=Object.keys(RELS).filter(k=>out?RELS[k].from.includes(n.type):RELS[k].to.includes(n.type));
+    rel.innerHTML=keys.map(k=>'<option value="'+k+'">'+RELS[k].label+'</option>').join('');
+    fillTargets();
+  }
+  dir.addEventListener('change',fillRel);rel.addEventListener('change',fillTargets);fillRel();
+  $('#linkForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=tgt.value.trim();let id=map.get(v);
+    if(!id){const low=v.toLowerCase();for(const [k,val] of map)if(k.toLowerCase().startsWith(low)&&low.length>2){id=val;break;}}
+    if(!id){msg.textContent='Pick a node from the list.';return;}
+    const out=dir.value==='out';
+    S.links.push({id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),from:out?n.id:id,type:rel.value,to:out?id:n.id});
+    changed();
+  });
+}
+$('#panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.getAttribute('data-act');
+  if(act==='edit'){ui.editing=ui.sel;renderPanel();}
+  else if(act==='cancel'){ui.editing=null;renderPanel();}
+  else if(act==='newtype'){ui.newType=b.getAttribute('data-t');ui.editing='new';renderPanel();}
+  else if(act==='ingraph'){setView('graph');}
+  else if(act==='unlink'){const id=b.getAttribute('data-lid');S.links=S.links.filter(l=>l.id!==id);changed();}
+  else if(act==='del'){
+    const n=byId(ui.sel);if(!n)return;
+    if(!confirm('Delete "'+n.title+'" and its links?'))return;
+    S.nodes=S.nodes.filter(x=>x.id!==n.id);S.links=S.links.filter(l=>l.from!==n.id&&l.to!==n.id);ui.sel=null;changed();
+  }
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-sel]');
+  if(a){e.preventDefault();select(a.getAttribute('data-sel'));}
+});
+
+/* ------------------------------------------------------------ other views */
+function renderTable(){
+  const q=ui.q.trim().toLowerCase();
+  const rows=S.nodes.filter(n=>visible(n)&&(!q||matches(n,q))).map(n=>({n,up:upSet(n.id).size,down:downSet(n.id).size,deg:degOf(n.id)}));
+  const k=ui.sort.key,dir=ui.sort.dir;
+  const val=r=>k==='type'?TYPE_ORDER.indexOf(r.n.type):k==='title'?r.n.title.toLowerCase():k==='status'?(r.n.status||''):k==='domain'?(r.n.domain||''):r[k];
+  rows.sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*dir||a.n.title.localeCompare(b.n.title);});
+  const th=(key,label)=>'<th data-sort="'+key+'">'+label+(ui.sort.key===key?(ui.sort.dir>0?' ▲':' ▼'):'')+'</th>';
+  $('#v-table').innerHTML='<div class="pad"><table class="tbl"><thead><tr>'+th('type','Type')+th('title','Title')+'<th>Value</th>'+th('status','Status')+th('domain','Domain')+th('up','Relies on')+th('down','Affects')+th('deg','Links')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr'+(r.n.id===ui.sel?' class="sel"':'')+'><td>'+pill(r.n.type)+'</td><td><a href="#" data-sel="'+esc(r.n.id)+'">'+esc(r.n.title)+'</a></td><td>'+esc(r.n.value)+'</td><td>'+esc(STATUS[r.n.status].label)+'</td><td>'+esc(r.n.domain)+'</td><td>'+r.up+'</td><td>'+r.down+'</td><td>'+r.deg+'</td></tr>').join('')+
+    '</tbody></table>'+(rows.length?'':'<p class="muted">Nothing matches the current filters.</p>')+'</div>';
+}
+$('#v-table').addEventListener('click',e=>{
+  const h=e.target.closest('th[data-sort]');if(!h)return;
+  const key=h.getAttribute('data-sort');
+  if(ui.sort.key===key)ui.sort.dir*=-1;else{ui.sort.key=key;ui.sort.dir=(key==='up'||key==='down'||key==='deg')?-1:1;}
+  renderTable();
+});
+function renderMatrix(){
+  const q=ui.q.trim().toLowerCase();
+  const cols=S.nodes.filter(n=>n.type==='assumption');
+  const rows=S.nodes.filter(n=>n.type===ui.mxRows&&(!ui.domain||n.domain===ui.domain)&&(!q||matches(n,q)));
+  const direct=new Set(),tests=new Set();
+  S.links.forEach(l=>{if(RELS[l.type]&&RELS[l.type].dep)direct.add(l.from+'|'+l.to);if(l.type==='tests')tests.add(l.from+'|'+l.to);});
+  const cnt=new Map(cols.map(c=>[c.id,rows.filter(r=>upSet(r.id).has(c.id)).length]));
+  cols.sort((a,b)=>cnt.get(b.id)-cnt.get(a.id)||a.title.localeCompare(b.title));
+  let h='<div class="pad"><div class="row" style="align-items:center"><label>Rows: <select id="mxRows">'+['result','method','model'].map(t=>'<option value="'+t+'"'+(t===ui.mxRows?' selected':'')+'>'+TYPES[t].label+'s</option>').join('')+'</select></label>'+
+    '<span class="muted">● relies directly &nbsp; ○ relies via a method or model &nbsp; ◆ tests / supports. Columns are sorted by how many rows depend on each assumption. A dense column is a foundation; an empty ◆ column is an untested one.</span></div>';
+  if(!cols.length||!rows.length)return $('#v-matrix').innerHTML=h+'<p class="muted">Add assumptions and '+TYPES[ui.mxRows].label.toLowerCase()+'s (and link them) to fill this matrix.</p></div>';
+  h+='<table class="mx"><thead><tr><th></th>'+cols.map(c=>'<th class="vh" title="'+esc(c.title)+'"><div><a href="#" data-sel="'+esc(c.id)+'">'+esc(c.title)+'</a></div></th>').join('')+'</tr></thead><tbody>';
+  rows.forEach(r=>{
+    h+='<tr'+(r.id===ui.sel?' class="sel"':'')+'><th class="rh"><a href="#" data-sel="'+esc(r.id)+'">'+esc(trunc(r.title,54))+'</a></th>'+cols.map(c=>{
+      const up=upSet(r.id).has(c.id),d=direct.has(r.id+'|'+c.id),t=tests.has(r.id+'|'+c.id);
+      return '<td class="c">'+(up?(d?'●':'○'):'')+(t?'◆':'')+'</td>';
+    }).join('')+'</tr>';
+  });
+  h+='<tr><th class="rh">Depend on it</th>'+cols.map(c=>'<td><b>'+cnt.get(c.id)+'</b></td>').join('')+'</tr></tbody></table></div>';
+  $('#v-matrix').innerHTML=h;
+}
+$('#v-matrix').addEventListener('change',e=>{if(e.target.id==='mxRows'){ui.mxRows=e.target.value;renderMatrix();}});
+
+function renderInsights(){
+  const A=S.nodes.filter(n=>n.type==='assumption'),R=S.nodes.filter(n=>n.type==='result');
+  const link=n=>'<a href="#" data-sel="'+esc(n.id)+'">'+esc(trunc(n.title,60))+'</a>';
+  const names=ids=>ids.length?ids.map(i=>link(byId(i))).join(', '):'<span class="muted">none</span>';
+  const resultsOf=a=>[...downSet(a.id)].filter(id=>byId(id)&&byId(id).type==='result');
+  const sec=(title,why,body)=>'<section><h3>'+title+'</h3><p class="why">'+why+'</p>'+body+'</section>';
+  const ul=items=>items.length?'<ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<span class="muted">Nothing flagged.</span>';
+  let h='<div class="pad ins">';
+
+  const load=A.map(a=>({a,n:resultsOf(a).length})).filter(x=>x.n>0).sort((x,y)=>y.n-x.n).slice(0,8);
+  h+=sec('Load-bearing assumptions','The more results rest on an assumption, the more a violation of it would change. These are the foundations, and the highest-leverage things to test or challenge.',
+    ul(load.map(x=>link(x.a)+' <span class="tag">'+x.n+' of '+R.length+' results</span>'+(x.a.status?' <span class="tag">'+esc(STATUS[x.a.status].label)+'</span>':''))));
+
+  const tested=new Set(S.links.filter(l=>l.type==='tests').map(l=>l.to));
+  const untested=A.filter(a=>!tested.has(a.id)).sort((a,b)=>resultsOf(b).length-resultsOf(a).length);
+  h+=sec('Assumptions with no recorded test','No result or method in the map is linked as testing these. Either the test exists and is missing here (add it), or it is relied on without direct evidence.',
+    ul(untested.map(a=>link(a)+' <span class="tag">'+resultsOf(a).length+' results depend on it</span>')));
+
+  const ten=S.links.filter(l=>l.type==='in-tension-with');
+  const tb=ten.map(l=>{
+    const a=byId(l.from),b=byId(l.to);if(!a||!b)return '';
+    const sa=new Set([...upSet(a.id)].filter(i=>byId(i).type==='assumption')),sb=new Set([...upSet(b.id)].filter(i=>byId(i).type==='assumption'));
+    if(a.type==='assumption')sa.add(a.id);if(b.type==='assumption')sb.add(b.id);
+    const shared=[...sa].filter(i=>sb.has(i)),oa=[...sa].filter(i=>!sb.has(i)),ob=[...sb].filter(i=>!sa.has(i));
+    const ma=[...upSet(a.id)].filter(i=>byId(i).type==='method'),mb=[...upSet(b.id)].filter(i=>byId(i).type==='method');
+    return '<li><b>'+link(a)+' ⟷ '+link(b)+'</b><br>Shared assumptions ('+shared.length+'): '+names(shared)+'<br>Only behind the first ('+oa.length+'): '+names(oa)+'<br>Only behind the second ('+ob.length+'): '+names(ob)+'<br>Methods, first: '+names(ma)+'<br>Methods, second: '+names(mb)+'</li>';
+  }).filter(Boolean);
+  h+=sec('Anatomy of each tension','Assumptions unique to one side are the first suspects for a disagreement. Shared ones matter if they act differently on the two sides. An empty side may mean the map is incomplete there.',
+    tb.length?'<ul>'+tb.join('')+'</ul>':'<span class="muted">No "in tension with" links yet.</span>');
+
+  const groups=new Map();
+  A.forEach(a=>{const rs=resultsOf(a).map(r=>r.id).sort();if(rs.length)groups.set(rs.join(','),(groups.get(rs.join(','))||[]).concat(a));});
+  const locked=[...groups.values()].filter(g=>g.length>1);
+  h+=sec('Assumptions that always travel together','Every result in the map that relies on one of these also relies on the others, so nothing here can tell them apart. A result that isolates one would be informative.',
+    ul(locked.map(g=>g.map(link).join(' + '))));
+
+  const noM=R.filter(r=>!S.links.some(l=>l.type==='derived-from'&&l.from===r.id));
+  const oneM=R.filter(r=>S.links.filter(l=>l.type==='derived-from'&&l.from===r.id).length===1);
+  const noA=R.filter(r=>![...upSet(r.id)].some(i=>byId(i).type==='assumption'));
+  h+=sec('Results with thin provenance','Every result should name its method and its assumptions. A single method means no independent cross-check inside this map.',
+    '<b>No method recorded ('+noM.length+')</b>'+ul(noM.map(link))+'<b>No assumption reachable ('+noA.length+')</b>'+ul(noA.map(link))+'<b>Single method ('+oneM.length+')</b>'+ul(oneM.map(link)));
+
+  const Q=S.nodes.filter(n=>n.type==='question');
+  const unaddressed=Q.filter(q=>!S.links.some(l=>l.type==='addresses'&&l.to===q.id));
+  h+=sec('Open questions with no model attempting them','Questions nothing in the map addresses are possible gaps or places for a new approach.',ul(unaddressed.map(q=>link(q)+' <span class="tag">raised by '+S.links.filter(l=>l.type==='raises'&&l.to===q.id).length+' results</span>')));
+
+  const orphans=S.nodes.filter(n=>degOf(n.id)===0);
+  h+=sec('Unlinked nodes','Nodes with no connections yet.',ul(orphans.map(link)));
+  $('#v-insights').innerHTML=h+'</div>';
+}
+
+/* ------------------------------------------------------------ chrome */
+function renderChips(){
+  $('#typeChips').innerHTML=TYPE_ORDER.map(t=>'<button class="chip'+(ui.types.has(t)?' on':'')+'" data-t="'+t+'" style="border-color:'+TYPES[t].color+'"><i style="background:'+TYPES[t].color+'"></i>'+TYPES[t].label+' '+S.nodes.filter(n=>n.type===t).length+'</button>').join(' ');
+}
+function renderDomains(){
+  const ds=[...new Set(S.nodes.map(n=>n.domain).filter(Boolean))].sort();
+  if(ui.domain&&ds.indexOf(ui.domain)<0)ui.domain='';
+  $('#domainSel').innerHTML='<option value="">All domains</option>'+ds.map(d=>'<option value="'+esc(d)+'"'+(d===ui.domain?' selected':'')+'>'+esc(d)+'</option>').join('');
+}
+function renderStage(){
+  if(ui.view==='table')renderTable();else if(ui.view==='matrix')renderMatrix();else if(ui.view==='insights')renderInsights();
+}
+function setView(v){
+  ui.view=v;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-view')===v));
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
+  document.querySelectorAll('.gonly').forEach(x=>x.style.display=v==='graph'?'':'none');
+  if(v==='graph'){requestAnimationFrame(function(){place();paint();});}
+  renderStage();renderPanel();
+}
+function refresh(){
+  $('#mapTitle').value=S.meta.title||'';
+  renderChips();renderDomains();
+  $('#counts').textContent=S.nodes.length+' nodes · '+S.links.length+' links';
+  buildGraph();place();paint();renderStage();renderPanel();
+}
+
+/* -------------------------------------------------------------- events */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.getAttribute('data-view'));});
+$('#typeChips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const t=b.getAttribute('data-t');
+  if(ui.types.has(t))ui.types.delete(t);else ui.types.add(t);
+  renderChips();buildGraph();place();paint();renderStage();startSim(.2);
+});
+$('#domainSel').addEventListener('change',e=>{ui.domain=e.target.value;buildGraph();place();paint();renderStage();});
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;paint();renderStage();});
+$('#hlSel').addEventListener('change',e=>{ui.hl=e.target.value;paint();});
+$('#sizeSel').addEventListener('change',e=>{ui.size=e.target.value;buildGraph();place();paint();});
+$('#btnFit').addEventListener('click',fit);
+$('#btnShake').addEventListener('click',()=>{S.nodes.forEach(n=>{n.x+=(Math.random()-.5)*80;n.y+=(Math.random()-.5)*80;});startSim(1);});
+$('#btnAdd').addEventListener('click',()=>{ui.editing='new';ui.newType='result';renderPanel();});
+$('#mapTitle').addEventListener('input',e=>{S.meta.title=e.target.value;saveSoon();});
+$('#btnExport').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(Object.assign({version:1,exported:new Date().toISOString()},S),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=((S.meta.title||'knowledge-map').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'knowledge-map')+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+});
+$('#btnImport').addEventListener('click',()=>$('#fileIn').click());
+$('#fileIn').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=sanitize(JSON.parse(r.result));
+      if(!d.nodes.length)throw new Error('no nodes');
+      if(!confirm('Replace the current map with "'+f.name+'" ('+d.nodes.length+' nodes, '+d.links.length+' links)?'))return;
+      S=d;ui.sel=null;ui.editing=null;if(ensurePositions())prewarm();invalidate();save();refresh();fit();
+    }catch(err){alert('Could not read that file as a knowledge-map export.');}
+    e.target.value='';
+  };
+  r.readAsText(f);
+});
+$('#btnReset').addEventListener('click',()=>{
+  if(!confirm('Replace everything with the early-universe cosmology example? Export first if you want to keep your current map.'))return;
+  S=sanitize(seed());ui.sel=null;ui.editing=null;ensurePositions();prewarm();invalidate();save();refresh();fit();
+});
+$('#btnClear').addEventListener('click',()=>{
+  if(!confirm('Delete every node and link? Export first if you want a backup.'))return;
+  S={meta:{title:S.meta.title},nodes:[],links:[]};ui.sel=null;ui.editing=null;invalidate();save();refresh();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){if(ui.editing){ui.editing=null;renderPanel();}else select(null);}
+});
+
+/* ---------------------------------------------------------------- init */
+(async function init(){
+  buildDefs();buildLegend();
+  await load();
+  if(ensurePositions())prewarm();
+  invalidate();setView('graph');refresh();
+  requestAnimationFrame(fit);
+})();
+})();
+</script>
+</body>
+</html>
