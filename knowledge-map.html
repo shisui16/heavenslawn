@@ -101,6 +101,12 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .ins li{margin:4px 0}
 .tag{font-size:11px;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
 @media(max-width:860px){body{height:auto;min-height:100%}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}}
+#v-tree .cap{padding:10px 14px 0;color:var(--muted);font-size:12px;max-width:760px}
+#v-tree svg{display:block;margin:8px 14px 24px}
+#v-tree .tn{cursor:pointer}#v-tree .tn rect.b{fill:var(--panel);stroke:var(--line)}
+#v-tree .tn text{fill:var(--ink);font-size:11.5px;pointer-events:none}
+#v-tree .tn.sel rect.b{stroke:var(--accent);stroke-width:2}
+#v-tree .th{fill:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
@@ -112,6 +118,7 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <button data-view="matrix">Matrix</button>
     <button data-view="table">Table</button>
     <button data-view="insights">Insights</button>
+    <button data-view="tree">Tree</button>
   </nav>
   <button class="primary" id="btnAdd">+ Add node</button>
   <span class="sp"></span>
@@ -155,6 +162,7 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <div class="view" id="v-matrix"></div>
     <div class="view" id="v-table"></div>
     <div class="view" id="v-insights"></div>
+    <div class="view" id="v-tree"></div>
   </section>
   <aside id="panel"></aside>
 </main>
@@ -758,8 +766,54 @@ function renderDomains(){
   if(ui.domain&&ds.indexOf(ui.domain)<0)ui.domain='';
   $('#domainSel').innerHTML='<option value="">All domains</option>'+ds.map(d=>'<option value="'+esc(d)+'"'+(d===ui.domain?' selected':'')+'>'+esc(d)+'</option>').join('');
 }
+/* ---------------------------------------------------------------- tree view
+   Layered left-to-right layout: column = longest chain of dependencies from a
+   source (a node that relies on nothing). Lines run from what a node relies on
+   (left) to the node that relies on it (right). */
+function renderTree(){
+  const el=$('#v-tree'),vis=S.nodes.filter(visible),ids=new Set(vis.map(n=>n.id));
+  const links=S.links.filter(l=>RELS[l.type]&&RELS[l.type].dep&&ids.has(l.from)&&ids.has(l.to));
+  const ups=new Map(),downs=new Map();
+  links.forEach(l=>{(ups.get(l.from)||ups.set(l.from,[]).get(l.from)).push(l.to);(downs.get(l.to)||downs.set(l.to,[]).get(l.to)).push(l.from);});
+  const lv=new Map();
+  const lev=id=>{if(lv.has(id))return lv.get(id);lv.set(id,0);let m=-1;(ups.get(id)||[]).forEach(u=>{m=Math.max(m,lev(u));});lv.set(id,m+1);return m+1;};
+  vis.forEach(n=>lev(n.id));
+  const col=[];vis.forEach(n=>{const k=lv.get(n.id);(col[k]=col[k]||[]).push(n);});
+  for(let k=0;k<col.length;k++){col[k]=col[k]||[];col[k].sort((a,b)=>(a.domain||'').localeCompare(b.domain||'')||a.title.localeCompare(b.title));}
+  const pos=new Map(),setPos=()=>col.forEach(c=>c.forEach((n,i)=>pos.set(n.id,i/Math.max(1,c.length-1))));setPos();
+  const bary=(n,adj)=>{const a=adj.get(n.id)||[];return a.length?a.reduce((t,x)=>t+pos.get(x),0)/a.length:pos.get(n.id);};
+  for(let it=0;it<4;it++){
+    for(let k=1;k<col.length;k++){col[k].sort((a,b)=>bary(a,ups)-bary(b,ups));setPos();}
+    for(let k=col.length-2;k>=0;k--){col[k].sort((a,b)=>bary(a,downs)-bary(b,downs));setPos();}
+  }
+  const CW=250,W=204,RH=24,H=20,PX=10,PT=26,xy=new Map();
+  col.forEach((c,k)=>c.forEach((n,i)=>xy.set(n.id,{x:PX+k*CW,y:PT+i*RH})));
+  const sel=ui.sel&&byId(ui.sel)&&ids.has(ui.sel)?ui.sel:null,U=sel?upSet(sel):new Set(),D=sel?downSet(sel):new Set();
+  const q=(ui.q||'').toLowerCase().trim();
+  const lit=(id)=>!sel||id===sel||U.has(id)||D.has(id);
+  let e='';
+  links.forEach(l=>{ // l.from relies on l.to, so the line runs to -> from
+    const a=xy.get(l.to),b=xy.get(l.from);if(!a||!b)return;
+    const on=sel&&(l.from===sel||U.has(l.from)||l.to===sel||D.has(l.to));
+    const x1=a.x+W,y1=a.y+H/2,x2=b.x,y2=b.y+H/2,m=(x1+x2)/2;
+    e+='<path d="M'+x1+' '+y1+'C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+RELS[l.type].color+'" stroke-width="'+(on?2:1)+'" opacity="'+(sel?(on?.95:.06):.3)+'"/>';
+  });
+  let g='';
+  vis.forEach(n=>{
+    const p=xy.get(n.id),dim=!lit(n.id)||(q&&!matches(n,q));
+    const t=n.title.length>30?n.title.slice(0,29)+'…':n.title;
+    g+='<g class="tn'+(n.id===sel?' sel':'')+'" data-id="'+esc(n.id)+'" transform="translate('+p.x+','+p.y+')" opacity="'+(dim?.18:1)+'"><title>'+esc(n.title)+'</title>'+
+      '<rect class="b" width="'+W+'" height="'+H+'" rx="4"/><rect width="5" height="'+H+'" rx="2" fill="'+TYPES[n.type].color+'"/><text x="12" y="14">'+esc(t)+'</text></g>';
+  });
+  let hd='';
+  col.forEach((c,k)=>{hd+='<text class="th" x="'+(PX+k*CW)+'" y="14">'+(k===0?'Sources':k===col.length-1?'Tips':'Depth '+k)+' ('+c.length+')</text>';});
+  const w=PX*2+col.length*CW,h=PT+Math.max(1,...col.map(c=>c.length))*RH+10;
+  el.innerHTML='<div class="cap">Lines run from what a node relies on (left) to the node that relies on it (right). Select a node to light up everything it traces back to and everything built on it.</div>'+
+    '<svg width="'+w+'" height="'+h+'">'+hd+e+g+'</svg>';
+}
+$('#v-tree').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)select(g.getAttribute('data-id'));});
 function renderStage(){
-  if(ui.view==='table')renderTable();else if(ui.view==='matrix')renderMatrix();else if(ui.view==='insights')renderInsights();
+  if(ui.view==='table')renderTable();else if(ui.view==='matrix')renderMatrix();else if(ui.view==='insights')renderInsights();else if(ui.view==='tree')renderTree();
 }
 function setView(v){
   ui.view=v;
