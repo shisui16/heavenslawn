@@ -102,7 +102,7 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .tag{font-size:11px;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
 @media(max-width:860px){body{height:auto;min-height:100%}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}}
 #v-tree .cap{padding:10px 14px 0;color:var(--muted);font-size:12px;max-width:760px}
-#v-tree svg{display:block;margin:8px 14px 24px}
+#v-tree svg{display:block;margin:8px 14px 24px;width:auto;height:auto;max-width:none;cursor:default;touch-action:auto;overflow:visible}
 #v-tree .tn{cursor:pointer}#v-tree .tn rect.b{fill:var(--panel);stroke:var(--line)}
 #v-tree .tn text{fill:var(--ink);font-size:11.5px;pointer-events:none}
 #v-tree .tn.sel rect.b{stroke:var(--accent);stroke-width:2}
@@ -771,7 +771,7 @@ function renderDomains(){
    source (a node that relies on nothing). Lines run from what a node relies on
    (left) to the node that relies on it (right). */
 function renderTree(){
-  const el=$('#v-tree'),vis=S.nodes.filter(visible),ids=new Set(vis.map(n=>n.id));
+  const el=$('#v-tree'),st=el.scrollTop,sl=el.scrollLeft,vis=S.nodes.filter(visible),ids=new Set(vis.map(n=>n.id));
   const links=S.links.filter(l=>RELS[l.type]&&RELS[l.type].dep&&ids.has(l.from)&&ids.has(l.to));
   const ups=new Map(),downs=new Map();
   links.forEach(l=>{(ups.get(l.from)||ups.set(l.from,[]).get(l.from)).push(l.to);(downs.get(l.to)||downs.set(l.to,[]).get(l.to)).push(l.from);});
@@ -810,6 +810,7 @@ function renderTree(){
   const w=PX*2+col.length*CW,h=PT+Math.max(1,...col.map(c=>c.length))*RH+10;
   el.innerHTML='<div class="cap">Lines run from what a node relies on (left) to the node that relies on it (right). Select a node to light up everything it traces back to and everything built on it.</div>'+
     '<svg width="'+w+'" height="'+h+'">'+hd+e+g+'</svg>';
+  el.scrollTop=st;el.scrollLeft=sl; // keep your place when a node is selected
 }
 $('#v-tree').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)select(g.getAttribute('data-id'));});
 function renderStage(){
