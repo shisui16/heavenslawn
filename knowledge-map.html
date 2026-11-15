@@ -106,6 +106,10 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 #v-tree .tn{cursor:pointer}#v-tree .tn rect.b{fill:var(--panel);stroke:var(--line)}
 #v-tree .tn text{fill:var(--ink);font-size:11.5px;pointer-events:none}
 #v-tree .tn.sel rect.b{stroke:var(--accent);stroke-width:2}
+#v-roots .cap{padding:10px 14px 0;color:var(--muted);font-size:12px;max-width:760px}
+#v-roots svg{display:block;margin:4px 14px 24px;width:auto;height:auto;max-width:none;cursor:default;touch-action:auto;overflow:visible}
+#v-roots .rn{cursor:pointer}#v-roots .rn text{fill:var(--ink);font-size:10.5px;pointer-events:none}
+#v-roots .tier{fill:var(--muted);font-size:11px}
 #v-tree .th{fill:var(--muted);font-size:11px}
 </style>
 </head>
@@ -119,6 +123,7 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <button data-view="table">Table</button>
     <button data-view="insights">Insights</button>
     <button data-view="tree">Tree</button>
+    <button data-view="roots">Roots</button>
   </nav>
   <button class="primary" id="btnAdd">+ Add node</button>
   <span class="sp"></span>
@@ -163,6 +168,7 @@ tr.sel td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <div class="view" id="v-table"></div>
     <div class="view" id="v-insights"></div>
     <div class="view" id="v-tree"></div>
+    <div class="view" id="v-roots"></div>
   </section>
   <aside id="panel"></aside>
 </main>
@@ -812,9 +818,57 @@ function renderTree(){
     '<svg width="'+w+'" height="'+h+'">'+hd+e+g+'</svg>';
   el.scrollTop=st;el.scrollLeft=sl; // keep your place when a node is selected
 }
+/* ---------------------------------------------------------- roots-to-leaves view
+   Assumptions are roots at the bottom, models and methods are branches, results are
+   leaves at the top. Trunk thickness shows how much is built on a node. */
+function renderRoots(){
+  const el=$('#v-roots'),st=el.scrollTop,sl=el.scrollLeft,vis=S.nodes.filter(visible),ids=new Set(vis.map(n=>n.id));
+  const links=S.links.filter(l=>RELS[l.type]&&RELS[l.type].dep&&ids.has(l.from)&&ids.has(l.to));
+  const ups=new Map(),downs=new Map();
+  links.forEach(l=>{(ups.get(l.from)||ups.set(l.from,[]).get(l.from)).push(l.to);(downs.get(l.to)||downs.set(l.to,[]).get(l.to)).push(l.from);});
+  const lv=new Map();
+  const lev=id=>{if(lv.has(id))return lv.get(id);lv.set(id,0);let m=-1;(ups.get(id)||[]).forEach(u=>{m=Math.max(m,lev(u));});lv.set(id,m+1);return m+1;};
+  vis.forEach(n=>lev(n.id));
+  const top=Math.max(0,...vis.filter(n=>n.type!=='result').map(n=>lv.get(n.id)))+1;
+  vis.forEach(n=>{if(n.type==='result')lv.set(n.id,top);});   // every result is a leaf on the top row
+  const rows=[];vis.forEach(n=>{const k=lv.get(n.id);(rows[k]=rows[k]||[]).push(n);});
+  for(let k=0;k<=top;k++){rows[k]=rows[k]||[];rows[k].sort((a,b)=>(a.domain||'').localeCompare(b.domain||'')||a.title.localeCompare(b.title));}
+  const pos=new Map(),setPos=()=>rows.forEach(c=>c.forEach((n,i)=>pos.set(n.id,(i+.5)/c.length)));setPos();
+  const bary=(n,adj)=>{const a=adj.get(n.id)||[];return a.length?a.reduce((t,x)=>t+pos.get(x),0)/a.length:pos.get(n.id);};
+  for(let it=0;it<5;it++){
+    for(let k=1;k<=top;k++){rows[k].sort((a,b)=>bary(a,ups)-bary(b,ups));setPos();}
+    for(let k=top-1;k>=0;k--){rows[k].sort((a,b)=>bary(a,downs)-bary(b,downs));setPos();}
+  }
+  const mx=Math.max(1,...rows.map(r=>r.length)),M=40,W=Math.max(1100,mx*30+2*M),GAP=top>1?150:220,LB=150,LT=170;
+  const H=LT+top*GAP+LB,xy=new Map();
+  rows.forEach((r,k)=>r.forEach((n,i)=>xy.set(n.id,{x:M+((i+.5)/r.length)*(W-2*M),y:LT+(top-k)*GAP})));
+  const sel=ui.sel&&byId(ui.sel)&&ids.has(ui.sel)?ui.sel:null,U=sel?upSet(sel):new Set(),D=sel?downSet(sel):new Set();
+  const q=(ui.q||'').toLowerCase().trim(),lit=id=>!sel||id===sel||U.has(id)||D.has(id);
+  let e='',g='';
+  links.forEach(l=>{ // l.from relies on l.to: the lower node feeds the upper one
+    const a=xy.get(l.to),b=xy.get(l.from),on=sel&&(l.from===sel||U.has(l.from)||l.to===sel||D.has(l.to));
+    const w=.8+Math.min(5,Math.sqrt(downSet(l.to).size)*.45),m=(a.y+b.y)/2;
+    e+='<path d="M'+a.x+' '+a.y+'C'+a.x+' '+m+' '+b.x+' '+m+' '+b.x+' '+b.y+'" fill="none" stroke="'+(on?'#d29a4a':'#a07f5a')+'" stroke-linecap="round" stroke-width="'+(on?w+1:w)+'" opacity="'+(sel?(on?.95:.07):.4)+'"/>';
+  });
+  vis.forEach(n=>{
+    const p=xy.get(n.id),dim=!lit(n.id)||(q&&!matches(n,q)),c=TYPES[n.type].color,isA=n.type==='assumption',isR=n.type==='result';
+    const t=n.title.length>28?n.title.slice(0,27)+'…':n.title;
+    const shape=isR?'<path d="M0 0C8-7 8-17 0-23C-8-17-8-7 0 0Z" transform="translate(0,-1)" fill="'+c+'" stroke="'+(n.id===sel?'var(--accent)':'none')+'" stroke-width="2.5"/>'
+      :'<circle r="'+(isA?5:6.5)+'" fill="'+c+'" stroke="'+(n.id===sel?'var(--accent)':'var(--bg)')+'" stroke-width="'+(n.id===sel?3:1.5)+'"/>';
+    const lab=isA?'<text transform="translate(0,12) rotate(90)">'+esc(t)+'</text>':isR?'<text transform="translate(0,-28) rotate(-90)">'+esc(t)+'</text>'
+      :(sel&&lit(n.id)?'<text x="9" y="4" style="font-weight:600">'+esc(t)+'</text>':'');
+    g+='<g class="rn" data-id="'+esc(n.id)+'" transform="translate('+p.x+','+p.y+')" opacity="'+(dim?.2:1)+'"><title>'+esc(n.title)+'</title>'+shape+lab+'</g>';
+  });
+  const tiers='<text class="tier" x="6" y="'+(LT+top*GAP+LB-8)+'">Roots: assumptions</text><text class="tier" x="6" y="'+(LT-LT+14)+'">Leaves: results</text>'+
+    (top>1?'<text class="tier" x="6" y="'+(LT+GAP*(top/2)-12)+'">Branches: models &amp; methods</text>':'');
+  el.innerHTML='<div class="cap">Assumptions are the roots, models and methods the branches, results the leaves. Thicker branches carry more of the tree. Select a node to light up what it grows from and what grows from it.</div>'+
+    '<svg width="'+W+'" height="'+H+'">'+tiers+e+g+'</svg>';
+  el.scrollTop=st;el.scrollLeft=sl;
+}
+$('#v-roots').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)select(g.getAttribute('data-id'));});
 $('#v-tree').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)select(g.getAttribute('data-id'));});
 function renderStage(){
-  if(ui.view==='table')renderTable();else if(ui.view==='matrix')renderMatrix();else if(ui.view==='insights')renderInsights();else if(ui.view==='tree')renderTree();
+  if(ui.view==='table')renderTable();else if(ui.view==='matrix')renderMatrix();else if(ui.view==='insights')renderInsights();else if(ui.view==='tree')renderTree();else if(ui.view==='roots')renderRoots();
 }
 function setView(v){
   ui.view=v;
