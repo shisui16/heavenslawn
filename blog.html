@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
+    <title>Sarthak Thorat | Blog</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="https://i.postimg.cc/9fqYVvxh/logo.png" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/Logo-removebg-preview.png" type="image/x-icon">
 </head>
 <body>
     <main>
         <aside class="sidebar " data-sidebar>
             <div class="sidebar-info">
                 <figure class="avatar-box">
-                    <img src="https://i.postimg.cc/JzBWVhW4/my-avatar.png" alt="avatar" width="80">
+                    <a href="index.html">
+                    <img src="assets/Logo-removebg-preview.png" alt="Sarthak Thorat" width="80">
+                    </a>
                 </figure>
 
                 <div class="info-content">
-                    <h1 class="name" title="Richard Hanrick">Sarthak Thorat</h1>
+                    <h1 class="name">Sarthak Thorat</h1>
                     <p class="title">Physicist </p> 
                 </div>
 
@@ -38,7 +40,7 @@
                         <div class="contact-info">
                             <p class="contact-title">Email</p>
 
-                            <a href="mailto:richard@example.com" class="contact-link">thoratsarthak20@iisertvm.ac.in</a>
+                            <a href="mailto:thoratsarthak20@iisertvm.ac.in" class="contact-link">thoratsarthak20@iisertvm.ac.in</a>
                         </div>
                     </li>
 
@@ -62,7 +64,7 @@
                         <div class="contact-info">
                             <p class="contact-title">Birthday</p>
 
-                            <time datetime="1982-06-23">September 29, 2002</time>
+                            <time datetime="2002-09-29">September 29, 2002</time>
                         </div>
                     </li>
 
@@ -82,9 +84,7 @@
                 <div class="separator"></div>
 
                 <ul class="social-list">
-                    <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
-                    <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
-                    <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
+                    <li class="social-item"><a href="https://www.instagram.com/sarthakthorat_/" class="social-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
                 </ul>
             </div>
         </aside>
@@ -92,11 +92,13 @@
         <div class="main-content">
             <nav class="navbar">
                 <ul class="navbar-list">
-                    <li class="navbar-item"><a href="index.html#about"><button class="navbar-link" data-nav-link>About</button></a></li>
-                    <li class="navbar-item"><a href="index.html#resume"><button class="navbar-link" data-nav-link>Resume</button></a></li>
+                    <li class="navbar-item"><a href="index.html#about" class="navbar-link">About</a></li>
+                    <li class="navbar-item"><a href="index.html#resume" class="navbar-link">Resume</a></li>
+                    <!-- Portfolio navigation is hidden until the section is ready.
                     <li class="navbar-item"><a href="index.html#portfolio"><button class="navbar-link" data-nav-link>Portfolio</button></a></li>
-                    <li class="navbar-item"><a href="blog.html"><button class="navbar-link active" data-nav-link>Blog</button></a></li>
-                    <li class="navbar-item"><a href="index.html#contact"><button class="navbar-link" data-nav-link>Contact</button></a></li>
+                    -->
+                    <li class="navbar-item"><a href="blog.html" class="navbar-link active">Blog</a></li>
+                    <li class="navbar-item"><a href="index.html#contact" class="navbar-link">Contact</a></li>
                 </ul>
             </nav>
 
@@ -111,27 +113,24 @@
                 <section class="blog-posts">
                     <ul class="blog-posts-list">
                         <li class="blog-post-item">
-                            <a href="#" onclick="loadQuartoBlog('Blog/blog-1.html'); return false;">
+                            <a href="Blog/blog-1.html">
                                     <figure class="blog-banner-box">
-                                        <img src="blog/blog-1_files/measurement.jpg" alt="Propagation of Errors" loading="lazy">
+                                        <img src="Blog/blog-1_files/measurement.jpg" alt="Propagation of Errors" loading="lazy">
                                     </figure>
 
                                 <div class="blog-content">
                                     <div class="blog-meta">
                                         <p class="blog-category">Measurement Techniques</p>
                                         <span class="dot"></span>
-                                        <time datetime="2024-02-23">Sept 23, 2025</time>
+                                        <time datetime="2025-09-23">Sept 23, 2025</time>
                                     </div>
 
                                     <h3 class="h3 blog-item-title">Propagation of Errors</h3>
-                                    <p class="blog-text">Propagation of Errors is the process of detemining 
-                                        how uncertainties in measured quantities affect the uncertainty in a calculated 
-                                        result. It helps us figure out how uncertain or how imprecise our calculated result
-                                         might really be.</p>
+                                    <p class="blog-text">Propagation of Errors is the process of determining how uncertainties in measured quantities affect the uncertainty in a calculated result. It helps us figure out how uncertain or imprecise our calculated result might really be.</p>
                                 </div>
                             </a>
                         </li>
-
+                        <!-- Unpublished template posts stay hidden until their article files exist.
                         <li class="blog-post-item">
                             <a href="#" onclick="loadQuartoBlog('blog-2.html'); return false;">
                                 <figure class="blog-banner-box">
@@ -170,7 +169,6 @@
                                 </div>
                             </a>
                         </li>
-
                         <li class="blog-post-item">
                             <a href="#" onclick="loadQuartoBlog('blog-4.html'); return false;">
                                 <figure class="blog-banner-box">
@@ -208,7 +206,6 @@
                                 </div>
                             </a>
                         </li>
-
                         <li class="blog-post-item">
                             <a href="#" onclick="loadQuartoBlog('blog-6.html'); return false;">
                                 <figure class="blog-banner-box">
@@ -227,6 +224,7 @@
                                 </div>
                             </a>
                         </li>
+                        -->
                     </ul>
 <div id="quarto-blog-content" style="display:none; min-height:400px;"></div>
                 </section>
@@ -370,9 +368,11 @@
   <div class="content">
     <!-- First Row -->
     <div class="footer-row links">
-      <div><b>Physics</b><a href="#">About</a><a href="#">Careers</a></div>
-      <div><b>Other Projects</b><a href="starmap\stars.html">Star simulation reproduction</a><a href="#">Rockets</a><a href="#">Rockets</a></div>
-      <div><b>Contact</b><a href="thoratsarthak20@iisertvm.ac.in">Email</a><a href="#">Instagram</a></div>
+      <div><b>Physics</b><a href="index.html#about">About</a><a href="index.html#resume">Resume</a></div>
+      <div><b>Other Projects</b><a href="starmap/stars.html">Star simulation reproduction</a>
+        <a href="Integral/index.html">Integral trainer</a>
+      </div>
+      <div><b>Contact</b><a href="mailto:thoratsarthak20@iisertvm.ac.in">Email</a><a href="https://www.instagram.com/sarthakthorat_/">Instagram</a></div>
     </div>
 
     <!-- Second Row -->
@@ -381,8 +381,8 @@
         <p>&copy; 2025 Sarthak Thorat. All rights reserved.</p>
       </div>
       <div class="footer-brand">
-        <a class="image" href="https://codepen.io/z-" target="_blank"
-           style="background-image: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/199011/happy.svg')"></a>
+        <a class="image" href="index.html"
+           style="background-image: url(assets/Logo-removebg-preview.png)"></a>
       </div>
     </div>
   </div>
@@ -396,32 +396,10 @@
     </filter>
   </defs>
 </svg>
-<script>
-function loadQuartoBlog(htmlFile) {
-  document.querySelector('.blog-posts-list').style.display = 'none';
-  const container = document.getElementById('quarto-blog-content');
-  container.style.display = 'block';
-
-  fetch(htmlFile)
-    .then(response => response.text())
-    .then(html => {
-      // Remove all <style> blocks
-      html = html.replace(/<style[\s\S]*?<\/style>/gi, '');
-      // Remove all <link rel="stylesheet"> tags
-      html = html.replace(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi, '');
-      container.innerHTML = html +
-        '<br><button onclick="showBlogList()" style="margin-top:1em;">Back to Blog List</button>';
-      window.scrollTo({ top: container.offsetTop, behavior: 'smooth' });
-    });
-}
-function showBlogList() {
-  document.getElementById('quarto-blog-content').style.display = 'none';
-  document.querySelector('.blog-posts-list').style.display = 'block';
-}
-</script>
+    <script src="Blog/posts.local.js"></script>
     <script src="main.js"></script>
 
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-</body>ript nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-</html>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
 </html>

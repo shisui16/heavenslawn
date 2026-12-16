@@ -1,0 +1,40 @@
+media:
+  input: Blog/uploads
+  output: /Blog/uploads
+
+content:
+  - name: blog_posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create:
+      label: New blog post
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+      - name: category
+        type: string
+        required: true
+      - name: summary
+        label: Excerpt
+        type: text
+        required: true
+      - name: image
+        type: image
+      - name: layout
+        type: string
+        default: post
+        hidden: true
+      - name: body
+        type: rich-text
+        required: true

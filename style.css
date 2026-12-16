@@ -370,6 +370,7 @@ article { display: none; }
 }
 
 .navbar-link {
+    display: block;
     color: var(--light-gray);
     font-size: var(--fs8);
     padding: 20px 7px;
@@ -441,51 +442,54 @@ article { display: none; }
     line-height: 1.6;
 }
 
-/*TESTIMONIALS*/
+/*SELECTED WRITINGS*/
 
-.testimonials { margin-bottom: 30px; }
-.testimonials-title { margin-bottom: 20px; }
+.selected-writings { margin-bottom: 30px; }
+.selected-writings-title { margin-bottom: 20px; }
 
-.testimonials-list {
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 15px;
-    margin: 0 -15px;
-    padding: 25px 15px;
-    padding-bottom: 35px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: inline mandatory;
+.selected-writings-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+    padding: 10px 0 20px;
 }
 
-.testimonials-item {
-    min-width: 100%;
-    scroll-snap-align: center;
+.selected-writing-item {
+    width: 100%;
+    max-width: 680px;
+    justify-self: start;
 }
 
-.testimonials-avatar-box {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(15px, -25px);
-    background: var(--bg-gradient-onyx);
-    border-radius: 14px;
-    box-shadow: var(--shadow1);
+.selected-writing-card {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 20px;
+    cursor: default;
 }
 
-.testimonials-text {
+.selected-writing-title {
+    margin-bottom: 10px;
+    color: var(--orange-yellow-crayola);
+}
+
+.selected-writing-text {
     color: var(--light-gray);
     font-size: var(--fs6);
     font-weight: var(--fw300);
     line-height: 1.6;
-    display: -webkit-box;
-    line-clamp: 4;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
+
+.selected-writing-read-more {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--orange-yellow-crayola);
+    font-size: var(--fs6);
+    font-weight: var(--fw500);
+}
+
+.selected-writing-read-more:hover,
+.selected-writing-read-more:focus { text-decoration: underline; }
 
 /*MODAL CONTAINER*/
 
@@ -512,11 +516,6 @@ article { display: none; }
         visibility: visible;
     }
 
-        .modal-container.active .testimonials-modal {
-            transform: scale(1);
-            opacity: 1;
-        }
-
 .overlay {
     position: fixed;
     top: 0;
@@ -536,20 +535,6 @@ article { display: none; }
         visibility: visible;
         pointer-events: all;
     }
-
-.testimonials-modal {
-    background: var(--eerie-black2);
-    position: relative;
-    padding: 15px;
-    margin: 15px 12px;
-    border: 1px solid var(--jet);
-    border-radius: 14px;
-    box-shadow: var(--shadow5);
-    transform: scale(1.2);
-    opacity: 0;
-    transition: var(--transition1);
-    z-index: 2;
-}
 
 .modal-close-btn {
     position: absolute;
@@ -1160,47 +1145,12 @@ textarea.form-input {
 
     .service-content-box { text-align: left; }
 
-    .testimonials-title { margin-bottom: 25px; }
-
-    .testimonials-list {
-        gap: 30px;
-        margin: 0 -30px;
-        padding: 30px;
-        padding-bottom: 35px;
-    }
-
     .content-card {
         padding: 30px;
         padding-top: 25px;
     }
 
-    .testimonials-avatar-box {
-        transform: translate(30px, -30px);
-        border-radius: 28px;
-    }
-
-        .testimonials-avatar-box img { width: 80px; }
-
-    .testimonials-item-title {
-        margin-bottom: 10px;
-        margin-left: 95px;
-    }
-
-    .testimonials-text {
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-    }
-
     .modal-container {padding: 20px; }
-
-    .testimonials-modal {
-        display: flex;
-        justify-content: flex-start;
-        align-items: stretch;
-        gap: 25px;
-        padding: 30px;
-        border-radius: 20px;
-    }
 
     .modal-img-wrapper {
         display: flex;
@@ -1285,11 +1235,6 @@ textarea.form-input {
 
     .navbar-link { --fs8: 15px; }
 
-    .testimonials-modal {
-        gap: 35px;
-        max-width: 680px;
-    }
-
     .modal-avatar-box img { width: 80px; }
 
     .article-title { padding-bottom: 20px; }
@@ -1368,8 +1313,6 @@ textarea.form-input {
         grid-template-columns: 1fr 1fr;
         gap: 20px 25px;
     }
-
-    .testimonials-item { min-width: calc(50% - 15px); }
 
     .modal-img-wrapper > img { top: 20px; }
 

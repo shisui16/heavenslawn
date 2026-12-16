@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | Sarthak Thorat</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      min-width: 0;
+      margin: 0;
+      background: #51829b;
+      color: #f5f7fa;
+      font: 16px/1.75 system-ui, sans-serif;
+    }
+
+    .blog-post-document {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .blog-post-document h1 {
+      margin: 0.25rem 0 0.5rem;
+      color: #111;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .blog-post-category,
+    .blog-post-date {
+      color: #d7e5ec;
+    }
+
+    .blog-post-document img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.5rem auto;
+    }
+
+    .blog-post-document a {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="blog-post-document">
+    <header>
+      <p class="blog-post-category">{{ page.category | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <time class="blog-post-date" datetime="{{ page.date | date_to_xmlschema }}">
+        {{ page.date | date: "%B %-d, %Y" }}
+      </time>
+      {% if page.image %}
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+      {% endif %}
+    </header>
+    <div class="blog-post-body">
+      {{ content }}
+    </div>
+  </main>
+</body>
+</html>

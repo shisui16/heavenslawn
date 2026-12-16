@@ -9,38 +9,6 @@ const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 
 sidebarBtn.addEventListener("click", function() {elementToggleFunc(sidebar); })
 
-//Activating Modal-testimonial
-
-const testimonialsItem = document.querySelectorAll('[data-testimonials-item]');
-const modalContainer = document.querySelector('[data-modal-container]');
-const modalCloseBtn = document.querySelector('[data-modal-close-btn]');
-const overlay = document.querySelector('[data-overlay]');
-
-const modalImg = document.querySelector('[data-modal-img]');
-const modalTitle = document.querySelector('[data-modal-title]');
-const modalText = document.querySelector('[data-modal-text]');
-
-const testimonialsModalFunc = function () {
-    modalContainer.classList.toggle('active');
-    overlay.classList.toggle('active');
-}
-
-for (let i = 0; i < testimonialsItem.length; i++) {
-    testimonialsItem[i].addEventListener('click', function () {
-        modalImg.src = this.querySelector('[data-testimonials-avatar]').src;
-        modalImg.alt = this.querySelector('[data-testimonials-avatar]').alt;
-        modalTitle.innerHTML = this.querySelector('[data-testimonials-title]').innerHTML;
-        modalText.innerHTML = this.querySelector('[data-testimonials-text]').innerHTML;
-
-        testimonialsModalFunc();
-    })
-}
-
-//Activating close button in modal-testimonial
-
-modalCloseBtn.addEventListener('click', testimonialsModalFunc);
-overlay.addEventListener('click', testimonialsModalFunc);
-
 //Activating Filter Select and filtering options
 
 const select = document.querySelector('[data-select]');
@@ -48,24 +16,42 @@ const selectItems = document.querySelectorAll('[data-select-item]');
 const selectValue = document.querySelector('[data-select-value]');
 const filterBtn = document.querySelectorAll('[data-filter-btn]');
 
-select.addEventListener('click', function () {elementToggleFunc(this); });
+if (select && selectValue) {
+    select.addEventListener('click', function () {elementToggleFunc(this); });
 
-for(let i = 0; i < selectItems.length; i++) {
-    selectItems[i].addEventListener('click', function() {
+    for(let i = 0; i < selectItems.length; i++) {
+        selectItems[i].addEventListener('click', function() {
 
-        let selectedValue = this.innerText.toLowerCase();
-        selectValue.innerText = this.innerText;
-        elementToggleFunc(select);
-        filterFunc(selectedValue);
+            let selectedValue = this.innerText.toLowerCase();
+            selectValue.innerText = this.innerText;
+            elementToggleFunc(select);
+            filterFunc(selectedValue);
 
-    });
+        });
+    }
+
+    //Enabling filter button for larger screens
+    let lastClickedBtn = filterBtn[0];
+
+    for (let i = 0; i < filterBtn.length; i++) {
+        filterBtn[i].addEventListener('click', function() {
+
+            let selectedValue = this.innerText.toLowerCase();
+            selectValue.innerText = this.innerText;
+            filterFunc(selectedValue);
+
+            lastClickedBtn.classList.remove('active');
+            this.classList.add('active');
+            lastClickedBtn = this;
+        });
+    }
 }
 
 const filterItems = document.querySelectorAll('[data-filter-item]');
 
 const filterFunc = function (selectedValue) {
-    for(let i = 0; i < filterItems.length; i++) {
-        if(selectedValue == "all") {
+    for (let i = 0; i < filterItems.length; i++) {
+        if (selectedValue == "all") {
             filterItems[i].classList.add('active');
         } else if (selectedValue == filterItems[i].dataset.category) {
             filterItems[i].classList.add('active');
@@ -75,24 +61,8 @@ const filterFunc = function (selectedValue) {
     }
 }
 
-//Enabling filter button for larger screens 
-
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-    
-    filterBtn[i].addEventListener('click', function() {
-
-        let selectedValue = this.innerText.toLowerCase();
-        selectValue.innerText = this.innerText;
-        filterFunc(selectedValue);
-
-        lastClickedBtn.classList.remove('active');
-        this.classList.add('active');
-        lastClickedBtn = this;
-
-    })
-}
+/* Original portfolio filters are wired when their controls exist, so the rest of the
+   portfolio can stay commented out without breaking navigation or the contact form. */
 
 // Enabling Contact Form
 
@@ -117,17 +87,21 @@ const pages = document.querySelectorAll('[data-page]');
 
 for(let i = 0; i < navigationLinks.length; i++) {
     navigationLinks[i].addEventListener('click', function() {
-        
-        for(let j = 0; j < pages.length; j++) {
-            if(this.innerHTML.toLowerCase() == pages[j].dataset.page) {
-                pages[j].classList.add('active');
-                navigationLinks[j].classList.add('active');
-                window.scrollTo(0, 0);
-            } else {
-                pages[j].classList.remove('active');
-                navigationLinks[j]. classList.remove('active');
-            }
-        }
+        if (this.closest('a')) return;
+
+        const page = Array.from(pages).find(function(candidate) {
+            return candidate.dataset.page === this.innerText.trim().toLowerCase();
+        }, this);
+
+        if (!page) return;
+
+        pages.forEach(function(candidate) {
+            candidate.classList.toggle('active', candidate === page);
+        });
+        navigationLinks.forEach(function(link) {
+            link.classList.toggle('active', link === this);
+        }, this);
+        window.scrollTo(0, 0);
     });
 }
 
@@ -178,13 +152,129 @@ overlays.forEach(overlay => {
 
 function loadQuartoBlog(htmlFile) {
   const container = document.getElementById('quarto-blog-content');
-  container.innerHTML = `<iframe src="${htmlFile}" style="width:100%;height:600px;border:none;"></iframe>
-    <button onclick="showBlogList()" style="margin-top:1em;">Back to Blog List</button>`;
+  const blogList = document.querySelector('.blog-posts-list');
+  const frame = document.createElement('iframe');
+  frame.src = htmlFile;
+  frame.title = 'Blog post';
+  frame.style.cssText = 'width:100%;height:600px;border:none;';
+
+  const backButton = document.createElement('button');
+  backButton.type = 'button';
+  backButton.textContent = 'Back to Blog List';
+  backButton.style.marginTop = '1em';
+  backButton.addEventListener('click', showBlogList);
+
+  container.replaceChildren(frame, backButton);
   container.style.display = 'block';
-  document.querySelector('.blog-posts-list').style.display = 'none';
+  blogList.style.display = 'none';
 }
 
 function showBlogList() {
   document.getElementById('quarto-blog-content').style.display = 'none';
   document.querySelector('.blog-posts-list').style.display = 'block';
 }
+
+function renderBlogPosts() {
+  const posts = window.blogPosts;
+  if (!Array.isArray(posts)) {
+    throw new Error('Blog post data is missing or invalid.');
+  }
+  const requiredFields = ['title', 'category', 'date', 'displayDate', 'excerpt', 'article'];
+  if (posts.some(function(post) {
+    return !post || requiredFields.some(function(field) {
+      return typeof post[field] !== 'string';
+    });
+  })) {
+    throw new Error('A blog post is missing required fields.');
+  }
+
+  document.querySelectorAll('.blog-posts-list').forEach(function(list) {
+    list.replaceChildren();
+    posts.forEach(function(post) {
+      const item = document.createElement('li');
+      item.className = 'blog-post-item';
+
+      const link = document.createElement('a');
+      link.href = post.article;
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+        loadQuartoBlog(post.article);
+      });
+
+      if (typeof post.image === 'string' && post.image) {
+        const figure = document.createElement('figure');
+        figure.className = 'blog-banner-box';
+        const image = document.createElement('img');
+        image.src = post.image;
+        image.alt = post.title;
+        image.loading = 'lazy';
+        figure.appendChild(image);
+        link.appendChild(figure);
+      }
+
+      const content = document.createElement('div');
+      content.className = 'blog-content';
+
+      const meta = document.createElement('div');
+      meta.className = 'blog-meta';
+      const category = document.createElement('p');
+      category.className = 'blog-category';
+      category.textContent = post.category;
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const date = document.createElement('time');
+      date.dateTime = post.date;
+      date.textContent = post.displayDate;
+      meta.append(category, dot, date);
+
+      const title = document.createElement('h3');
+      title.className = 'h3 blog-item-title';
+      title.textContent = post.title;
+      const excerpt = document.createElement('p');
+      excerpt.className = 'blog-text';
+      excerpt.textContent = post.excerpt;
+      content.append(meta, title, excerpt);
+      link.appendChild(content);
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+  });
+
+  document.querySelectorAll('[data-blog-post-title]').forEach(function(link) {
+    const post = posts.find(function(candidate) {
+      return candidate.title === link.dataset.blogPostTitle;
+    });
+    if (post) link.href = post.article;
+  });
+}
+
+function loadBlogPosts() {
+  if (window.location.protocol === 'file:') {
+    renderBlogPosts();
+    return;
+  }
+
+  fetch('Blog/posts.json')
+    .then(function(response) {
+      if (!response.ok) {
+        throw new Error('Blog post request failed with status ' + response.status + '.');
+      }
+      return response.json();
+    })
+    .then(function(posts) {
+      window.blogPosts = posts;
+      renderBlogPosts();
+    })
+    .catch(function(error) {
+      document.querySelectorAll('.blog-posts-list').forEach(function(list) {
+        const message = document.createElement('li');
+        message.className = 'blog-post-error';
+        message.setAttribute('role', 'alert');
+        message.textContent = 'Blog posts could not be loaded. Please try again later.';
+        list.replaceChildren(message);
+      });
+      console.error('Unable to load the published blog posts.', error);
+    });
+}
+
+loadBlogPosts();

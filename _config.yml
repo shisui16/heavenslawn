@@ -1,0 +1,9 @@
+title: Sarthak Thorat
+permalink: /Blog/:year-:month-:day-:title.html
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

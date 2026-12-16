@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
+    <title>Sarthak Thorat | Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="assets/Logo-removebg-preview.png" type="image/x-icon">
 </head>
@@ -13,12 +13,12 @@
             <div class="sidebar-info">
                 <figure class="avatar-box">
                     <a href="index.html">
-                    <img src="assets/Logo-removebg-preview.png" alt="avatar" width="80">
+                    <img src="assets/Logo-removebg-preview.png" alt="Sarthak Thorat" width="80">
                     </a>
                 </figure>
 
                 <div class="info-content">
-                    <h1 class="name" title="Richard Hanrick">Sarthak Thorat</h1>
+                    <h1 class="name">Sarthak Thorat</h1>
                     <p class="title">Physicist </p> 
                 </div>
 
@@ -40,7 +40,7 @@
                         <div class="contact-info">
                             <p class="contact-title">Email</p>
 
-                            <a href="mailto:richard@example.com" class="contact-link">thoratsarthak20@iisertvm.ac.in</a>
+                            <a href="mailto:thoratsarthak20@iisertvm.ac.in" class="contact-link">thoratsarthak20@iisertvm.ac.in</a>
                         </div>
                     </li>
 
@@ -64,7 +64,7 @@
                         <div class="contact-info">
                             <p class="contact-title">Birthday</p>
 
-                            <time datetime="1982-06-23">September 29, 2002</time>
+                            <time datetime="2002-09-29">September 29, 2002</time>
                         </div>
                     </li>
 
@@ -84,8 +84,6 @@
                 <div class="separator"></div>
 
                 <ul class="social-list">
-<!--                    <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
-                    <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>-->
                     <li class="social-item"><a href="https://www.instagram.com/sarthakthorat_/" class="social-link"><ion-icon name="logo-instagram"></ion-icon></a></li>
                 </ul>
             </div>
@@ -96,8 +94,10 @@
                 <ul class="navbar-list">
                     <li class="navbar-item"><button class="navbar-link active" data-nav-link>About</button></li>
                     <li class="navbar-item"><button class="navbar-link" data-nav-link>Resume</button></li>
+                    <!-- Portfolio navigation is hidden until the section is ready.
                     <li class="navbar-item"><button class="navbar-link" data-nav-link>Portfolio</button></li>
-                    <li class="navbar-item"><a href="blog.html"><button class="navbar-link" data-nav-link>Blog</button></a></li>
+                    -->
+                    <li class="navbar-item"><a href="blog.html" class="navbar-link">Blog</a></li>
                     <li class="navbar-item"><button class="navbar-link" data-nav-link>Contact</button></li>
                 </ul>
             </nav>
@@ -123,7 +123,7 @@
 
                             <div class="service-content-box">
                                 <h4 class="h4 service-item-title">Theoretical Physics</h4>
-                                <p class="service-item-text">I try to study Particle Physics and its Cosmological implications</p>
+                                <p class="service-item-text">I try to study Statistical Mechanics and Particle Physics and its corresponding Cosmological implications.</p>
                             </div>
                         </li>
 
@@ -134,7 +134,7 @@
 
                             <div class="service-content-box">
                                 <h4 class="h4 service-item-title">Web development</h4>
-                                <p class="service-item-text">High-quality development of sites at the professional level.</p>
+                                <p class="service-item-text">I also sometimes design websites and web applications on personal requests.</p>
                             </div>
                         </li>
 
@@ -144,8 +144,8 @@
                             </div>
 
                             <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Mobile apps</h4>
-                                <p class="service-item-text">Professional development of applications for iOS and Android.</p>
+                                <h4 class="h4 service-item-title">Travel & Exploration</h4>
+                                <p class="service-item-text">I like totravel and explore new places and cultures, and immersing myself in niche local experiences.</p>
                             </div>
                         </li>
 
@@ -156,99 +156,30 @@
 
                             <div class="service-content-box">
                                 <h4 class="h4 service-item-title">Photography</h4>
-                                <p class="service-item-text">I make high-quality photos of any category at a professional level.</p>
+                                <p class="service-item-text">I also enjoy taking photos and capturing moments in unique and interesting ways.</p>
                             </div>
                         </li>
                     </ul>
                 </section>
 
-                <section class="testimonials">
-                    <h3 class="h3 testimonials-title">Testimonials</h3>
+                <section class="selected-writings">
+                    <h3 class="h3 selected-writings-title">Selected Writings</h3>
 
-                    <ul class="testimonials-list has-scrollbar">
-                        <li class="testimonials-item">
-                            <div class="content-card" data-testimonials-item>
-                                <figure class="testimonials-avatar-box">
-                                    <img src="https://i.postimg.cc/zGDHfn3G/avatar-1.png" alt="avatar" data-testimonials-avatar width="60">
-                                </figure>
-
-                                <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel Lewis</h4>
-
-                                <div class="testimonials-text" data-testimonials-text>
-                                    <p>Richard was hired to create a corporate identity. It's modern, clean and with a beautiful design that got a lot of praises from colleagues and visitors. We were very pleased with the work done. He has a lot of experience and is very concerned about the needs of client.</p>
-                                </div>
+                    <ul class="selected-writings-list">
+                        <li class="selected-writing-item">
+                            <div class="content-card selected-writing-card">
+                                <h4 class="h4 selected-writing-title">Propagation of Errors</h4>
+                                <p class="selected-writing-text">Measurements always carry uncertainty, and calculations based on those measurements inherit it. This introduction explains how uncertainty propagates through derived quantities, with a connection to measuring neutrino masses...</p>
+                                <a class="selected-writing-read-more" href="Blog/blog-1.html" data-blog-post-title="Propagation of Errors">
+                                    ...Read more
+                                </a>
                             </div>
                         </li>
-
-                        <li class="testimonials-item">
-                            <div class="content-card" data-testimonials-item>
-                                <figure class="testimonials-avatar-box">
-                                    <img src="https://i.postimg.cc/DwY0yHtx/avatar-2.png" alt="avatar" data-testimonials-avatar width="60">
-                                </figure>
-
-                                <h4 class="h4 testimonials-item-title" data-testimonials-title>Jessica Miller</h4>
-
-                                <div class="testimonials-text" data-testimonials-text>
-                                    <p>Working with Richard has been an absolute pleasure. I was impressed with his attention to detail, his web design skills and his professional approach to our timelines and processes.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="testimonials-item">
-                            <div class="content-card" data-testimonials-item>
-                                <figure class="testimonials-avatar-box">
-                                    <img src="https://i.postimg.cc/fRFWhX9F/avatar-3.png" alt="avatar" data-testimonials-avatar width="60">
-                                </figure>
-
-                                <h4 class="h4 testimonials-item-title" data-testimonials-title>Emily Evans</h4>
-
-                                <div class="testimonials-text" data-modal-text>
-                                    <p>I couldn't be happier with the website that Richard created for us. His attention to detail and creativity is unmatched. Our clients frequently compliment the design, and it has significantly improved our brand image.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="testimonials-item">
-                            <div class="content-card" data-testimonials-item>
-                                <figure class="testimonials-avatar-box">
-                                    <img src="https://i.postimg.cc/zXv1Xv81/avatar-4.png" alt="avatar" data-testimonials-avatar width="60">
-                                </figure>
-
-                                <h4 class="h4 testimonials-item-title" data-testimonials-title>Henry Williams</h4>
-
-                                <div class="testimonials-text" data-testimonials-text>
-                                    <p>I was overwhelmed with the thought of redesigning my online store, but Richard made the process seamless. The site is not only visually appealing but also optimized for conversions. I've seen a 50% increase in traffic since the launch!</p>
-                                </div>
-                            </div>
-                        </li>
+                        <!-- Duplicate a selected-writing-item to add another writing. -->
                     </ul>
                 </section>
 
-                <div class="modal-container " data-modal-container>
-                    <div class="overlay " data-overlay></div>
-
-                    <section class="testimonials-modal">
-                        <button class="modal-close-btn" data-modal-close-btn><ion-icon name="close-outline"></ion-icon></button>
-
-                        <div class="modal-img-wrapper">
-                            <figure class="modal-avatar-box">
-                                <img src="https://i.postimg.cc/zGDHfn3G/avatar-1.png" alt="Daniel Lewis" width="80" data-modal-img>
-                            </figure>
-
-                            <img src="https://i.postimg.cc/mZ00RwX7/icon-quote.png" alt="quote icon">
-                        </div>
-
-                        <div class="modal-content">
-                            <h4 class="h3 modal-title" data-modal-title>Daniel Lewis</h4>
-                            <time datetime="2023-06-14">14 June, 2023</time>
-
-                            <div class="modal-text" data-modal-text>
-                                <p>Richard was hired to create a corporate identity. It's modern, clean and with a beautiful design that got a lot of praises from colleagues and visitors. We were very pleased with the work done. He has a lot of experience and is very concerned about the needs of client.</p>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
+                <!-- Clients section temporarily disabled.
                 <section class="clients">
                     <h3 class="h3 clients-title">Clients</h3>
 
@@ -278,6 +209,7 @@
                         </li>
                     </ul>
                 </section>
+                -->
 
             </article>
             
@@ -513,6 +445,8 @@
                 </section>-->
             </article>
 
+            <!-- Portfolio page hidden for now; retain its markup to build out photo,
+                 design, and lecture-document collections later.
             <article class="portfolio " data-page="portfolio">
                 <header>
                     <h2 class="h2 article-title">Portfolio</h2>
@@ -694,7 +628,8 @@
 </div>
 
 
-</article>
+            </article>
+            -->
 
             <article class="blog " data-page="blog">
                 <header>
@@ -704,24 +639,25 @@
                 <section class="blog-posts">
                     <ul class="blog-posts-list">
                         <li class="blog-post-item">
-                            <a href="#" onclick="loadQuartoBlog('blog-1.html'); return false;">
+                            <a href="Blog/blog-1.html">
                                     <figure class="blog-banner-box">
-                                        <img src="https://i.postimg.cc/DysCZrWs/blog-1.jpg" alt="Design conferences in 2024" loading="lazy">
+                                        <img src="Blog/blog-1_files/measurement.jpg" alt="Propagation of Errors" loading="lazy">
                                     </figure>
 
                                 <div class="blog-content">
                                     <div class="blog-meta">
-                                        <p class="blog-category">Design</p>
+                                        <p class="blog-category">Measurement Techniques</p>
                                         <span class="dot"></span>
-                                        <time datetime="2024-02-23">Feb 23, 2024</time>
+                                        <time datetime="2025-09-23">Sept 23, 2025</time>
                                     </div>
 
-                                    <h3 class="h3 blog-item-title">Design conferences in 2024</h3>
-                                    <p class="blog-text">In 2024, several exciting design conferences are set to take place, offering opportunities for professionals and enthusiasts to connect, learn, and share innovative ideas.</p>
+                                    <h3 class="h3 blog-item-title">Propagation of Errors</h3>
+                                    <p class="blog-text">Propagation of Errors is the process of determining how uncertainties in measured quantities affect the uncertainty in a calculated result. It helps us figure out how uncertain or imprecise our calculated result might really be.</p>
                                 </div>
                             </a>
                         </li>
 
+                        <!-- Unpublished template posts stay hidden until their article files exist.
                         <li class="blog-post-item">
                             <a href="#" onclick="loadQuartoBlog('blog-2.html'); return false;">
                                 <figure class="blog-banner-box">
@@ -817,6 +753,7 @@
                                 </div>
                             </a>
                         </li>
+                        -->
                     </ul>
 <div id="quarto-blog-content" style="display:none; min-height:400px;"></div>
                 </section>
@@ -991,11 +928,11 @@
   <div class="content">
     <!-- First Row -->
     <div class="footer-row links">
-      <div><b>Physics</b><a href="#">About</a><a href="#">Careers</a></div>
-      <div><b>Other Projects</b><a href="starmap\stars.html">Star simulation reproduction</a>
+      <div><b>Physics</b><a href="index.html#about">About</a><a href="index.html#resume">Resume</a></div>
+      <div><b>Other Projects</b><a href="starmap/stars.html">Star simulation reproduction</a>
         <a href="Integral/index.html">Integral trainer</a>
-        <a href="#">Rockets</a></div>
-      <div><b>Contact</b><a href="thoratsarthak20@iisertvm.ac.in">Email</a><a href="#">Instagram</a></div>
+      </div>
+      <div><b>Contact</b><a href="mailto:thoratsarthak20@iisertvm.ac.in">Email</a><a href="https://www.instagram.com/sarthakthorat_/">Instagram</a></div>
     </div>
 
     <!-- Second Row -->
@@ -1004,7 +941,7 @@
         <p>&copy; 2025 Sarthak Thorat. All rights reserved.</p>
       </div>
       <div class="footer-brand">
-        <a class="image" href="index.html" target="_blank"
+        <a class="image" href="index.html"
            style="background-image: url(assets/Logo-removebg-preview.png)"></a>
       </div>
     </div>
@@ -1020,6 +957,7 @@
   </defs>
 </svg>
 
+    <script src="Blog/posts.local.js"></script>
     <script src="main.js"></script>
 
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -1063,5 +1001,4 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
 </body>
-</html>
 </html>
