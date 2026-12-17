@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Private LaTeX document library.">
+  <title>Private Documents | Sarthak Thorat</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <main class="library" id="app" aria-live="polite">
+    <p class="intro">Loading private library...</p>
+  </main>
+  <dialog id="file-dialog" aria-labelledby="viewer-title">
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <h2 id="viewer-title"></h2>
+        <button class="action-button" id="close-viewer" type="button">Close</button>
+      </header>
+      <div id="viewer-content"></div>
+    </div>
+  </dialog>
+  <script src="../finance-app/finance-app/fin/vault.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
