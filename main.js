@@ -150,30 +150,6 @@ overlays.forEach(overlay => {
     });
 });
 
-function loadQuartoBlog(htmlFile) {
-  const container = document.getElementById('quarto-blog-content');
-  const blogList = document.querySelector('.blog-posts-list');
-  const frame = document.createElement('iframe');
-  frame.src = htmlFile;
-  frame.title = 'Blog post';
-  frame.style.cssText = 'width:100%;height:600px;border:none;';
-
-  const backButton = document.createElement('button');
-  backButton.type = 'button';
-  backButton.textContent = 'Back to Blog List';
-  backButton.style.marginTop = '1em';
-  backButton.addEventListener('click', showBlogList);
-
-  container.replaceChildren(frame, backButton);
-  container.style.display = 'block';
-  blogList.style.display = 'none';
-}
-
-function showBlogList() {
-  document.getElementById('quarto-blog-content').style.display = 'none';
-  document.querySelector('.blog-posts-list').style.display = 'block';
-}
-
 function renderBlogPosts() {
   const posts = window.blogPosts;
   if (!Array.isArray(posts)) {
@@ -196,10 +172,6 @@ function renderBlogPosts() {
 
       const link = document.createElement('a');
       link.href = post.article;
-      link.addEventListener('click', function(event) {
-        event.preventDefault();
-        loadQuartoBlog(post.article);
-      });
 
       if (typeof post.image === 'string' && post.image) {
         const figure = document.createElement('figure');

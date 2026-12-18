@@ -10,4 +10,6 @@ The public blog list and post pages are built from the Markdown files in `_posts
 
 Images uploaded through the editor are stored in `Blog/uploads`. The same post data supplies the blog cards on both `index.html` and `blog.html`.
 
+Both entry points link directly to the same post page. The post layout includes links back to the blog at the top and bottom of each article.
+
 The original Quarto source and generated HTML are retained as an archive. The live version of “Propagation of Errors” is managed in `_posts`; edit that entry in Pages CMS for changes to appear on the site. `posts.local.js` is only a fallback for opening files directly with `file://`; the deployed site uses the Jekyll-generated `Blog/posts.json`.

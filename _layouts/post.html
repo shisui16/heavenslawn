@@ -42,10 +42,32 @@
     .blog-post-document a {
       color: #fff;
     }
+
+    .blog-post-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .blog-post-back:hover,
+    .blog-post-back:focus-visible {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .blog-post-back-bottom {
+      margin-top: 2rem;
+    }
   </style>
 </head>
 <body>
   <main class="blog-post-document">
+    <a class="blog-post-back" href="{{ '/blog.html' | relative_url }}" aria-label="Back to blog">
+      <span aria-hidden="true">&larr;</span> Back to blog
+    </a>
     <header>
       <p class="blog-post-category">{{ page.category | escape }}</p>
       <h1>{{ page.title | escape }}</h1>
@@ -59,6 +81,9 @@
     <div class="blog-post-body">
       {{ content }}
     </div>
+    <a class="blog-post-back blog-post-back-bottom" href="{{ '/blog.html' | relative_url }}">
+      Back to blog
+    </a>
   </main>
 </body>
 </html>

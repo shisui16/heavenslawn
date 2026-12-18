@@ -74,6 +74,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a class="blog-post-back" href="../blog.html" aria-label="Back to blog"><span aria-hidden="true">←</span> Back to blog</a></p>
 <p>Whenever we measure anything in Science- whether it may be the length of an object, temperature of a room, or the speed of a car- there is always some uncertainty in our measurement. We call this uncertainty an <strong>error</strong>. This does not refer to a mistake but rather a limitation of our own tools or methods for doing any measurements.</p>
 <p>Now what if using these measurements that we acquired with tools, we have to calculate something else? For example- we measure the length of a cube but to find the Volume of the cube would require us to make a calculation using the measurement of the edge of the cube that we already acquired. It is easy to see that this error then would be carried into the calculation and we would end up having an error/uncertainty in the final Volume too. For this purpose we need a more proper analytical reasoning of how errors are carried in these situations.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -85,6 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <p>So how do we more properly define this Propogation of Errors?</p>
 <p><strong>Propagation of Errors</strong> is the process of detemining how uncertainties in measured quantities affect the uncertainty in a calculated result. It helps us figure out how uncertain or how imprecise our calculated result might really be.</p>
 <p>Propogation of Errors refer to how errors/uncertainties from different measurements affect the errors for a dependent quanitity. In any science/experiment based on measurements, this concept of Propogation of errors is pretty crucial to finding precision for certain quantities that may not be possible to measure directly, for eg - The mass of neutrinos through decay experiments.(The reason I found reading this necessary in the first place)</p>
+<p><a class="blog-post-back blog-post-back-bottom" href="../blog.html">Back to blog</a></p>
 <style>
 body, .quarto-light, .quarto-content, .content {
   background: #51829b !important;
@@ -94,6 +96,22 @@ body, .quarto-light, .quarto-content, .content {
 /* Target the main title */
 h1.title, .quarto-title h1, h1 {
   color: #000000ff !important; /* Gold or any color you prefer */
+}
+.blog-post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+.blog-post-back:hover, .blog-post-back:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+.blog-post-back-bottom {
+  margin-top: 2rem;
 }
 </style>
 
