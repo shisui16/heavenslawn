@@ -64,4 +64,6 @@ $$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
 
 <diagram here>
 
-The main postulate of special relativity state that 
+The main postulate of special relativity states that 
+
+>There must exist inertial frames in which the laws of physics are identical and simplest
