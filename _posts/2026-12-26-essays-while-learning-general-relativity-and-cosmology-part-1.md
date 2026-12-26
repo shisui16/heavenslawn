@@ -119,7 +119,7 @@ $$
 m_P \frac{d^2}{dt^2}\vec{OP} = m_P \vec{g} + \vec{F}_{other on P}
 $$ 
 where $\vec{F}_{other on P}$ means the sum of all the other forces other than the gravitational force $m_P \vec{G}$ on $P$
-From the perspective of $O'$, P respects the following equation-
+From the perspective of $O'$, $P$ respects the following equation-
 
 $$
 m_P \frac{d^2}{dt^2}\vec{O'P} = m_P\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
