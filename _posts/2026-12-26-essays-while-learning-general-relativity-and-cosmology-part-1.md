@@ -139,4 +139,27 @@ c^2d\tau^2 = - \eta_\mu \nu dx^\mu dx^\nu
 $$
 
 Similarly, Velocities and Accelerations have their own relativistic analogs:
-The 4-velocity $u^\mu = \frac{dx^\mu}{d\tau}$ and the 4-acceleration $a^\mu  = \frac{d^2x^\mu}{d\tau^2}
+The 4-velocity $u^\mu = \frac{dx^\mu}{d\tau}$ and the 4-acceleration $a^\mu  = \frac{d^2x^\mu}{d\tau^2}$. 
+These are all tensors.
+In Minkowski space, free particles satisfy the relation of $\vec{a} = 0$, implying 
+
+$$
+\frac{d^2x^\mu}{d\tau^2} = 0
+$$
+
+This equation follows from a variational principle of action as
+
+$$
+S = -m\int_{worldline} d\sigma \sqrt(-\eta_{\mu \nu} \frac{dx^\mu}{d\sigma} \frac{dx^\nu}{d\sigma}
+$$
+
+where $\sigma$ is any parameter along the worldline.
+
+The Euler-Lagrange equations are in the general form - 
+
+$$
+S = \int d\sigma \mathbr{L} \(x(\sigma)\)
+$$
+
+where $\mathbr{L}$ is the Lagrangian of the system.
+
