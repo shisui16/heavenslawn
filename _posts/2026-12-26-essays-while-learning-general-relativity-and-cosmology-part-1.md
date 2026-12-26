@@ -66,4 +66,10 @@ $$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
 
 The main postulate of special relativity states that 
 
->There must exist inertial frames in which the laws of physics are identical and simplest
+>There must exist inertial frames in which the laws of physics are identical and simplest.
+
+The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by 
+$$
+x'^\mu = \Lambda^\mu_\nu x^\nu
+$$
+where $\Lambda^\mu_\nu$ is the matric of Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the Einstein Summation Convention 
