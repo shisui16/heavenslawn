@@ -21,35 +21,35 @@ I am currently revisiting and studying for an exam, and so I find it a good idea
 Newtonian Gravity was based on the understanding of attraction between 2 bodies purely due to a property called mass. This attraction was quantified as-
 
 $$
-F = \\frac{G m\_1 m\_2}{r^2}
+F = \frac{G m_1 m_2}{r^2}
 $$
 
 We also understood from Newton's Laws of Motion about position, velocity, and acceleration as a quantification of a body's state based on where it is, how fast it is moving, and how fast it changes the speed at which it is moving. 
 With this, we could frame Newtonian Gravity as - 
 
 $$
-m \\vec{a} = \\vec{F}\_{\\mathrm{grav}}
+m \vec{a} = \vec{F}_{\mathrm{grav}}
 $$
 
 where
 
 $$
-\\vec{F}\_{\\mathrm{grav}} = m \\nabla \\Phi
+\vec{F}_{\mathrm{grav}} = m \nabla \Phi
 $$
 
-$\\Phi$ here is defined as the gravitational potential. Potentials are the concepts from fields that assign a scalar to each and every point in space(-time when we talk relativistically, but that notion has not been introduced yet). 
+$\Phi$ here is defined as the gravitational potential. Potentials are the concepts from fields that assign a scalar to each and every point in space(-time when we talk relativistically, but that notion has not been introduced yet). 
 
-Now, $\\Phi$ is such that
+Now, $\Phi$ is such that
 
 $$
-\\Delta \\phi = 4 \\pi G \\rho\_m
+\Delta \phi = 4 \pi G \rho\_m
 $$
 
-where $G$ is Newton's constant and $\\rho\_m$ is the mass density (mass/volume, to be clear).
+where $G$ is Newton's constant and $\rho\_m$ is the mass density (mass/volume, to be clear).
 
-A person familiar with special relativity would easily be able to tell that this formalism of gravity that Newton produced is absolutely not compatible with the theory of special relativity that was developed by Einstein (and arguably also Mileva Marić). A clear problem that can be seen is that the usual 4-vector formalism of Einstein's Relativity treats the space as well as the time dimensions on equal footing, which Newton's formalism does not. So the obvious candidates of trouble come to light for us as $\\vec{a}, \\vec{F}, \\nabla, \\Delta$, as these are clearly 3-dimensional quantities that only talk about the space dimensions. Another troubling quantity that is not so obvious is the mass density $\\rho\_m$. Since mass density is defined as $\\frac{\\mathrm{mass}}{\\mathrm{volume}}$, and volume is a 3-dimensional quantity alone, it qualifies as a candidate in our list of troublesome quantities.
+A person familiar with special relativity would easily be able to tell that this formalism of gravity that Newton produced is absolutely not compatible with the theory of special relativity that was developed by Einstein (and arguably also Mileva Marić). A clear problem that can be seen is that the usual 4-vector formalism of Einstein's Relativity treats the space as well as the time dimensions on equal footing, which Newton's formalism does not. So the obvious candidates of trouble come to light for us as $\vec{a}, \vec{F}, \nabla, \Delta$, as these are clearly 3-dimensional quantities that only talk about the space dimensions. Another troubling quantity that is not so obvious is the mass density $\rho\_m$. Since mass density is defined as $\frac{\mathrm{mass}}{\mathrm{volume}}$, and volume is a 3-dimensional quantity alone, it qualifies as a candidate in our list of troublesome quantities.
 
-Now, we understand that in order to have a relativistic theory of gravity, we need at least 4-dimensional quantities. We might imagine the theory to look similar to the theory of electrostatics with $q \\to m$, but in fact this is not how it works. Instead of a mass 4-current (corresponding to the charge 4-current), General Relativity in face interprets it very differently -  
+Now, we understand that in order to have a relativistic theory of gravity, we need at least 4-dimensional quantities. We might imagine the theory to look similar to the theory of electrostatics with $q \to m$, but in fact this is not how it works. Instead of a mass 4-current (corresponding to the charge 4-current), General Relativity in face interprets it very differently -  
 
 &lt;diagram here&gt;  
 So in General Relativity we replace the mass density with the Energy-Momentum Tensor -  
