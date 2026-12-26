@@ -55,21 +55,43 @@ Now, we understand that in order to have a relativistic theory of gravity, we ne
 So in General Relativity we replace the mass density with the Energy-Momentum Tensor -  
 $4\pi G \rho_m -> 4\pi G T_{\mu \nu}$
 
-Now in this change, we come to the question of then what does $\Delta \Phi -> ?$  in this 4-dimensional formalism.
+Now in this change, we come to the question of then what does $\Delta \Phi -> ?$  in this 4-dimensional formalism?
 
-## Recollecting Special Relativity
+## Recollecting some Special Relativity
 
-Instead of 3-dimensional co-ordinates of $\vec{x} = [x_1, x_2, x_3]$, we use 4-dimensional co-ordinates to describe trajectories, waves, etc. on $4-D$ spacetime. Trajectories can be described as parametric curves-
+Instead of 3-dimensional co-ordinates of$\vec{x} = [x_1, x_2, x_3]$, we use 4-dimensional co-ordinates to describe trajectories, waves, etc. on $4-D$ spacetime. Trajectories can be described as parametric curves-
 $$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
-
-<diagram here>
 
 The main postulate of special relativity states that 
 
->There must exist inertial frames in which the laws of physics are identical and simplest.
+> There must exist inertial frames in which the laws of physics are identical and simplest.
+
+along with the other postulate 
+
+> Light propoagates at a constant speed of $c \\simeq 3 x 10^{8) m/s^2$ in vacuum, which is considered the upper speed limit of information transfer (as light is the medium of this transfer) as well.
 
 The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by 
 $$
 x'^\mu = \Lambda^\mu_\nu x^\nu
 $$
-where $\Lambda^\mu_\nu$ is the matric of Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the Einstein Summation Convention 
+where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein Summation Convention** ($\\Sigma\_\\nu \\Lambda^\\mu\_\\nu x^\\nu$).  
+  
+Lorentz transformations are defined by the fact that they leave the Minkowski metric invariant.    
+$$
+
+\\eta\_{\\mu \\nu} = \\Lambda^\\rho\_\\mu \\Lambda^\\sigma\_\\nu \\eta\_{\\rho \\sigma}  
+$$  
+where $
+
+A = \\begin{bmatrix}
+
+  -1 &amp; 0 &amp; 0 &amp; 0 \\\\
+
+   0 &amp; 1 &amp; 0 &amp; 0 \\\\
+
+  0 &amp; 0 &amp; 1 &amp; 0 \\\\
+
+  0 &amp; 0 &amp; 0 &amp; 1 \\\\
+
+\\end{bmatrix}  
+$
