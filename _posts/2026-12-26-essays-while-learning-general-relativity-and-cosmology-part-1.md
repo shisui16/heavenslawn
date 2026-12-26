@@ -80,14 +80,4 @@ Lorentz transformations are defined by the fact that they leave the Minkowski me
 $$
 \eta_{\mu \nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho \sigma}  
 $$  
-where $A = \begin{bmatrix}
-
-  -1 & 0 & 0 & 0 \\
-
-   0 & 1 & 0 & 0 \\
-
-  0 & 0 & 1 & 0 \\
-
-  0 & 0 & 0 & 1 \\
-
-\end{bmatrix}$
+where $A = \begin{bmatrix}  -1 & 0 & 0 & 0 \\   0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1 \\ \end{bmatrix}$
