@@ -120,10 +120,12 @@ m_P \frac{d^2}{dt^2}\vec{OP} = m_P \vec{g} + \vec{F}_{other on P}
 $$ 
 where $\vec{F}_{other on P}$ means the sum of all the other forces other than the gravitational force $m_P \vec{G}$ on $P$
 From the perspective of $O'$, P respects the following equation-
+
 $$
 m_P \frac{d^2}{dt^2}\vec{O'P} = m_P\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
 = \vec{F}_{other on P} 
 $$
+
 ###Signs of gravity can be reconstructed using tidal stretching
 You may imagine two apples dropped from a great height above the Earth separated by a certain distance. What do you think might happen as they fall to the ground?
 This is called tidal stretching. This happens due to how gravity operates over larger distances. The two apples pulling together or moving towards each other could be explained by an attractive force, or they could be explained by the fact that they are falling in a straight line respectively, but the geometry of the surface(surface would be an abuse of language here) that they fall on is not rectilinear in nature but curved somehow. 
