@@ -160,8 +160,8 @@ where $\sigma$ is any parameter along the worldline.
 The Euler-Lagrange equations are in the general form - 
 
 $$
-S = \int d\sigma \mathbr{L} \(x(\sigma)\)
+S = \int d\sigma \mathbf{L} \(x(\sigma)\)
 $$
 
-where $\mathbr{L}$ is the Lagrangian of the system.
+where $\mathbf{L}$ is the Lagrangian of the system.
 
