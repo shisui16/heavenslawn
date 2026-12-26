@@ -57,7 +57,7 @@ a {text-decoration: none; }
 
 li {list-style: none; }
 
-img, ion-icon, a, button, time, span { display: block; }
+img, ion-icon, a, button, time { display: block; }
 
 button {
     font: inherit;
@@ -919,6 +919,7 @@ article { display: none; }
     }
 
     .blog-meta .dot {
+        display: block;
         background: var(--light-gray70);
         width: 4px;
         height: 4px;
