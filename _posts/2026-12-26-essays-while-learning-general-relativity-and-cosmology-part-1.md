@@ -74,24 +74,23 @@ The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by
 $$
 x'^\mu = \Lambda^\mu_\nu x^\nu
 $$
-where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein Summation Convention** ($\\Sigma\_\\nu \\Lambda^\\mu\_\\nu x^\\nu$).  
+where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein Summation Convention** ($\Sigma_\nu \Lambda^\mu_\nu x^\nu$).  
   
 Lorentz transformations are defined by the fact that they leave the Minkowski metric invariant.    
 $$
-
-\\eta\_{\\mu \\nu} = \\Lambda^\\rho\_\\mu \\Lambda^\\sigma\_\\nu \\eta\_{\\rho \\sigma}  
+\eta_{\mu \nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho \sigma}  
 $$  
 where $
 
-A = \\begin{bmatrix}
+A = \begin{bmatrix}
 
-  -1 &amp; 0 &amp; 0 &amp; 0 \\\\
+  -1 &amp; 0 &amp; 0 &amp; 0 \\
 
-   0 &amp; 1 &amp; 0 &amp; 0 \\\\
+   0 &amp; 1 &amp; 0 &amp; 0 \\
 
-  0 &amp; 0 &amp; 1 &amp; 0 \\\\
+  0 &amp; 0 &amp; 1 &amp; 0 \\
 
-  0 &amp; 0 &amp; 0 &amp; 1 \\\\
+  0 &amp; 0 &amp; 0 &amp; 1 \\
 
-\\end{bmatrix}  
+\end{bmatrix}  
 $
