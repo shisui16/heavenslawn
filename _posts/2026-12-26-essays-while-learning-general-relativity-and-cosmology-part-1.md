@@ -84,13 +84,13 @@ where $
 
 A = \begin{bmatrix}
 
-  -1 &amp; 0 &amp; 0 &amp; 0 \\
+  -1 & 0 & 0 & 0 \\
 
-   0 &amp; 1 &amp; 0 &amp; 0 \\
+   0 & 1 & 0 & 0 \\
 
-  0 &amp; 0 &amp; 1 &amp; 0 \\
+  0 & 0 & 1 & 0 \\
 
-  0 &amp; 0 &amp; 0 &amp; 1 \\
+  0 & 0 & 0 & 1 \\
 
 \end{bmatrix}  
 $
