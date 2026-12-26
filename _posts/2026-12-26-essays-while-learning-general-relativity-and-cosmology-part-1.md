@@ -54,15 +54,21 @@ A person familiar with special relativity would easily be able to tell that this
 Now, we understand that in order to have a relativistic theory of gravity, we need at least 4-dimensional quantities. We might imagine the theory to look similar to the theory of electrostatics with $q \to m$, but in fact this is not how it works. Instead of a mass 4-current (corresponding to the charge 4-current), General Relativity in face interprets it very differently -
 
 &lt;diagram here&gt;  
-So in General Relativity we replace the mass density with the Energy-Momentum Tensor -  
-$4\pi G \rho_m -> 4\pi G T_{\mu \nu}$
+So in General Relativity we replace the mass density with the Energy-Momentum Tensor:
 
-Now in this change, we come to the question of then what does $\Delta \Phi -> ?$  in this 4-dimensional formalism?
+$$
+4\pi G \rho_m \to 4\pi G T_{\mu\nu}
+$$
+
+Now in this change, we come to the question of what $\Delta \Phi \to ?$ means in this 4-dimensional formalism.
 
 ## Recollecting some Special Relativity
 
-Instead of 3-dimensional co-ordinates of$\vec{x} = [x_1, x_2, x_3]$, we use 4-dimensional co-ordinates to describe trajectories, waves, etc. on $4-D$ spacetime. Trajectories can be described as parametric curves-
-$$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
+Instead of 3-dimensional co-ordinates of $\vec{x} = [x_1, x_2, x_3]$, we use 4-dimensional co-ordinates to describe trajectories, waves, etc. on 4-D spacetime. Trajectories can be described as parametric curves:
+
+$$
+\sigma \to (t(\sigma), \vec{x}(\sigma))
+$$
 
 The main postulate of special relativity states that 
 
@@ -70,7 +76,7 @@ The main postulate of special relativity states that
 
 along with the other postulate 
 
-> Light propagates at a constant speed of $c \\simeq 3 x 10^{8) m/s^2$ in vacuum, which is considered the upper speed limit of information transfer (as light is the medium of this transfer) as well.
+> Light propagates at a constant speed of $c \simeq 3 \times 10^8\,\mathrm{m/s}$ in vacuum, which is considered the upper speed limit of information transfer.
 
 The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by
  
@@ -78,15 +84,24 @@ $$
 x'^\mu = \Lambda^\mu_\nu x^\nu
 $$
 
-where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein Summation Convention** ($\Sigma_\nu \Lambda^\mu_\nu x^\nu$).  
+where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein summation convention** ($\sum_\nu \Lambda^\mu_\nu x^\nu$).
   
 Lorentz transformations are defined by the fact that they leave the Minkowski metric invariant.
     
 $$
-\eta_{\mu \nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho \sigma}  
+\eta_{\mu\nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho\sigma}
 $$  
 
-where $$A = \begin{bmatrix}  -1 & 0 & 0 & 0 \\   0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1  \end{bmatrix}$$
+where
+
+$$
+A = \begin{bmatrix}
+-1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$
 
 The Laws of physics are identical in all inertial frames; in order to build such laws, it is convenient to use tensors, i.e., groups of objects that transform linearly under Lorentz transformations.
 
@@ -116,16 +131,18 @@ $$
 m_\theta \frac{d^2}{dt^2}\vec{OO'} = m_\theta \vec{g}
 $$
 $$
-m_P \frac{d^2}{dt^2}\vec{OP} = m_P \vec{g} + \vec{F}_{other on P}
-$$ 
-where $\vec{F}_{other on P}$ means the sum of all the other forces other than the gravitational force $m_P \vec{G}$ on $P$
+m_P \frac{d^2}{dt^2}\vec{OP} = m_P \vec{g} + \vec{F}_{\mathrm{other\ on\ P}}
+$$
+
+Here, $\vec{F}_{\mathrm{other\ on\ P}}$ is the sum of all forces other than gravity acting on $P$.
 From the perspective of $O'$, $P$ respects the following equation-
 
 $$
-m_P \frac{d^2}{dt^2}\vec{O'P} = m_P\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
+m_P \frac{d^2}{dt^2}\vec{O'P}
+= m_P\left(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\right)
 $$
 $$
-= \vec{F}_{other on P} 
+= \vec{F}_{\mathrm{other\ on\ P}}
 $$
 
 ##Signs of gravity can be reconstructed using tidal stretching
@@ -139,7 +156,7 @@ This can inform us of a few things. However, at the moment we will note down the
 A most convenient parameter that can be used to label the trajectory of a massive particle using its proper time is defined by - 
 
 $$
-c^2d\tau^2 = - \eta_\mu \nu dx^\mu dx^\nu
+c^2 d\tau^2 = -\eta_{\mu\nu} dx^\mu dx^\nu
 $$
 
 Similarly, Velocities and Accelerations have their own relativistic analogs:
@@ -154,7 +171,10 @@ $$
 This equation follows from a variational principle of action as
 
 $$
-S = -m\int_{worldline} d\sigma \sqrt(-\eta_{\mu \nu} \frac{dx^\mu}{d\sigma} \frac{dx^\nu}{d\sigma}
+S = -m \int_{\mathrm{worldline}} d\sigma
+\sqrt{-\eta_{\mu\nu}
+\frac{dx^\mu}{d\sigma}
+\frac{dx^\nu}{d\sigma}}
 $$
 
 where $\sigma$ is any parameter along the worldline.
@@ -162,13 +182,21 @@ where $\sigma$ is any parameter along the worldline.
 The Euler-Lagrange equations are in the general form - 
 
 $$
-S = \int d\sigma \mathcal{L} \(x(\sigma)\)
+S = \int d\sigma\,\mathcal{L}(x(\sigma), \dot{x}(\sigma))
 $$
 
 where $\mathcal{L}$ is the Lagrangian of the system.
 
 $$
-\frac{\partial \mathcal{L}}{\partial x^\mu} = \frac{d}{d\tau} - \frac{\partial \mathcal{L}}{\partial \( \frac{dx^\mu}{d\sigma} \)
+\frac{d}{d\sigma}
+\left(\frac{\partial \mathcal{L}}{\partial \dot{x}^\mu}\right)
+- \frac{\partial \mathcal{L}}{\partial x^\mu}
+= 0
 $$
 
-For our $\mathcal{L}$ = -m\sqrt(-\eta_{\rho\sigma \frac{dx^\rho}{d\sigma} \frac{dx^\sigma}{d\sigma})$
+For the free-particle Lagrangian,
+
+$$
+\mathcal{L}
+= -m\sqrt{-\eta_{\rho\sigma}\dot{x}^\rho\dot{x}^\sigma}
+$$
