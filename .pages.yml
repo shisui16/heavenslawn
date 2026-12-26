@@ -37,4 +37,22 @@ content:
         hidden: true
       - name: body
         type: rich-text
+        label: Article (Markdown, equations & graphs)
         required: true
+        description: "Use Source mode for Markdown and LaTeX. Inline math: $E = mc^2$ or \\(E = mc^2\\). Display math: $$...$$ or \\[...\\]. Add plots with the image button, or use Mermaid code blocks for diagrams. See Blog/README.md."
+        options:
+          path: Blog/uploads
+          snippets:
+            - label: Display equation
+              source: |
+                $$
+                \frac{\Delta f}{f} = \cdots
+                $$
+            - label: Mermaid chart
+              source: |
+                ```mermaid
+                xychart-beta
+                  x-axis [1, 2, 3, 4]
+                  y-axis "y" 0 --> 10
+                  line [2, 5, 3, 8]
+                ```

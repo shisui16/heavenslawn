@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} | Sarthak Thorat</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
   <style>
     body {
       min-width: 0;
@@ -37,6 +41,39 @@
       max-width: 100%;
       height: auto;
       margin: 1.5rem auto;
+    }
+
+    .blog-post-body pre {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .blog-post-body table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    .blog-post-body th,
+    .blog-post-body td {
+      padding: 0.4rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .blog-post-body .katex-display {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+
+    .blog-post-body .mermaid {
+      text-align: center;
+      background: transparent;
     }
 
     .blog-post-document a {
@@ -85,5 +122,38 @@
       Back to blog
     </a>
   </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      const body = document.querySelector('.blog-post-body');
+      if (body && window.renderMathInElement) {
+        window.renderMathInElement(body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$', right: '$', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      const diagrams = Array.from(document.querySelectorAll('.blog-post-body pre code.language-mermaid'))
+        .map(function(code) {
+          const diagram = document.createElement('pre');
+          diagram.className = 'mermaid';
+          diagram.textContent = code.textContent;
+          code.closest('pre').replaceWith(diagram);
+          return diagram;
+        });
+
+      if (diagrams.length && window.mermaid) {
+        window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+        window.mermaid.run({ nodes: diagrams }).catch(function(error) {
+          console.error('Unable to render a blog Mermaid diagram.', error);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
