@@ -18,6 +18,8 @@ I very recently realised and noticed that even the formalism in Newtonian mechan
 
 I am currently revisiting and studying for an exam, and so I find it a good idea to log my ideas and thoughts as I study, so that I can access them later and, most importantly, stay conscious, awake, and deliberate in my learning. An essay is not something the Indian education system focuses on, but I think it is one of the more important ways in which one can organise their thinking and learn. In this article, special relativity is taken to be granted in the knowledge of the reader. 
 
+# Prehistory
+
 Newtonian Gravity was based on the understanding of attraction between 2 bodies purely due to a property called mass. This attraction was quantified as-
 
 $$
@@ -64,11 +66,11 @@ $$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
 
 The main postulate of special relativity states that 
 
-> There must exist inertial frames in which the laws of physics are identical and simplest.
+> The laws of physics are identical and simplest in all inertial frames.
 
 along with the other postulate 
 
-> Light propoagates at a constant speed of $c \\simeq 3 x 10^{8) m/s^2$ in vacuum, which is considered the upper speed limit of information transfer (as light is the medium of this transfer) as well.
+> Light propagates at a constant speed of $c \\simeq 3 x 10^{8) m/s^2$ in vacuum, which is considered the upper speed limit of information transfer (as light is the medium of this transfer) as well.
 
 The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by 
 $$
@@ -80,4 +82,18 @@ Lorentz transformations are defined by the fact that they leave the Minkowski me
 $$
 \eta_{\mu \nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho \sigma}  
 $$  
-where $A = \begin{bmatrix}  -1 & 0 & 0 & 0 \\   0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1  \end{bmatrix}$
+where $$A = \begin{bmatrix}  -1 & 0 & 0 & 0 \\   0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1  \end{bmatrix}$$
+
+The Laws of physics are identical in all inertial frames; in order to build such laws, it is convenient to use tensors, i.e., groups of objects that transform linearly under Lorentz transformations.
+
+# Equivalence Principle and Gravity as straight motion through curved Spacetime
+
+The key insight to General Relativity from Special Relativity is the equivalence principle.
+
+> Equivalence Principle is the fact that free-falling observers do not experience any signs of gravity(in their immediate surrounding).
+
+This can be explained by the fact that the inertial mass and gravitational masses are equal. 
+$$ 
+m \vec{a} = -m\vec{\nabla} \phi
+$$
+
