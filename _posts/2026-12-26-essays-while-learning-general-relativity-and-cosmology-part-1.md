@@ -123,6 +123,8 @@ From the perspective of $O'$, $P$ respects the following equation-
 
 $$
 m_P \frac{d^2}{dt^2}\vec{O'P} = m_P\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
+$$
+$$
 = \vec{F}_{other on P} 
 $$
 
