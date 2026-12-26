@@ -39,9 +39,14 @@ content:
         type: rich-text
         label: Article (Markdown, equations & graphs)
         required: true
-        description: "Use Source mode for Markdown and LaTeX. Inline math: $E = mc^2$ or \\(E = mc^2\\). Display math: $$...$$ or \\[...\\]. Add plots with the image button, or use Mermaid code blocks for diagrams. See Blog/README.md."
+        description: "Use Source mode for Markdown and LaTeX. Inline math: $E = mc^2$ or \\(E = mc^2\\). Display math: $$...$$ or \\[...\\]. Math between these delimiters is preserved when switching editor modes; edit equations in Source mode. Add plots with the image button or Mermaid code blocks for diagrams. See Blog/README.md."
         options:
           path: Blog/uploads
+          preserve:
+            - { start: '$$', end: '$$' }
+            - { start: '\[', end: '\]' }
+            - { start: '\(', end: '\)' }
+            - { start: '$', end: '$' }
           snippets:
             - label: Display equation
               source: |

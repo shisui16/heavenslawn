@@ -15,6 +15,10 @@ The public blog list and post pages are built from the Markdown files in `_posts
 
 The post template renders LaTeX with KaTeX. Use `$...$` or `\(...\)` for
 inline math and `$$...$$` or `\[...\]` on separate lines for display math.
+In Pages CMS, keep equations inside these delimiters and edit their LaTeX in
+**Source** mode. The field is configured to preserve delimited math when
+switching between Editor and Source; write LaTeX commands with single
+backslashes (for example, `\frac`, not `\\frac`).
 For example:
 
 ```markdown
