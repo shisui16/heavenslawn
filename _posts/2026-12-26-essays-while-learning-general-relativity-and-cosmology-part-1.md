@@ -165,3 +165,8 @@ $$
 
 where $\mathcal{L}$ is the Lagrangian of the system.
 
+$$
+\frac{\partial \mathcal{L}}{\partial x^\mu} = \frac{d}{d\tau} - \frac{\partial \mathcal{L}}{\partial \( \frac{dx^\mu}{d\sigma} \)
+$$
+
+For our $\mathcal{L}$ = -m\sqrt(-\eta_{\rho\sigma \frac{dx^\rho}{d\sigma} \frac{dx^\sigma}{d\sigma})$
