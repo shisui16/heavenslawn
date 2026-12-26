@@ -52,7 +52,7 @@ A person familiar with special relativity would easily be able to tell that this
 Now, we understand that in order to have a relativistic theory of gravity, we need at least 4-dimensional quantities. We might imagine the theory to look similar to the theory of electrostatics with $q \\to m$, but in fact this is not how it works. Instead of a mass 4-current (corresponding to the charge 4-current), General Relativity in face interprets it very differently -  
 
 &lt;diagram here&gt;  
-So in General Relativity we replace the mass density with Energy-Momentum Tensor -  
+So in General Relativity we replace the mass density with the Energy-Momentum Tensor -  
 $4\pi G \rho_m -> 4\pi G T_{\mu \nu}$
 
 Now in this change, we come to the question of then what does $\Delta \Phi -> ?$  in this 4-dimensional formalism.
@@ -60,4 +60,6 @@ Now in this change, we come to the question of then what does $\Delta \Phi -> ?$
 ## Recollecting Special Relativity
 
 Instead of 3-dimensional co-ordinates of $\vec{x} = [x_1, x_2, x_3]$, we use 4-dimensional co-ordinates to describe trajectories, waves, etc. on $4-D$ spacetime. Trajectories can be described as parametric curves-
-$$\sigma -> (t(\sigma), \vec{x}(\sigma))
+$$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
+
+<diagram here>
