@@ -72,16 +72,20 @@ along with the other postulate
 
 > Light propagates at a constant speed of $c \\simeq 3 x 10^{8) m/s^2$ in vacuum, which is considered the upper speed limit of information transfer (as light is the medium of this transfer) as well.
 
-The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by 
+The co-ordinates $x^\mu$ in frame R and $x'^\mu$ in frame $R'$ are related by
+ 
 $$
 x'^\mu = \Lambda^\mu_\nu x^\nu
 $$
+
 where $\Lambda^\mu_\nu$ is the matrix of the Lorentz transformation, and $x'^\mu = \Lambda^\mu_\nu x^\nu$ implies the **Einstein Summation Convention** ($\Sigma_\nu \Lambda^\mu_\nu x^\nu$).  
   
-Lorentz transformations are defined by the fact that they leave the Minkowski metric invariant.    
+Lorentz transformations are defined by the fact that they leave the Minkowski metric invariant.
+    
 $$
 \eta_{\mu \nu} = \Lambda^\rho_\mu \Lambda^\sigma_\nu \eta_{\rho \sigma}  
 $$  
+
 where $$A = \begin{bmatrix}  -1 & 0 & 0 & 0 \\   0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1  \end{bmatrix}$$
 
 The Laws of physics are identical in all inertial frames; in order to build such laws, it is convenient to use tensors, i.e., groups of objects that transform linearly under Lorentz transformations.
@@ -93,6 +97,7 @@ The key insight to General Relativity from Special Relativity is the equivalence
 > Equivalence Principle is the fact that free-falling observers do not experience any signs of gravity(in their immediate surrounding).
 
 This can be explained by the fact that the inertial mass and gravitational masses are equal. 
+
 $$ 
 m \vec{a} = -m\vec{\nabla} \phi
 $$
