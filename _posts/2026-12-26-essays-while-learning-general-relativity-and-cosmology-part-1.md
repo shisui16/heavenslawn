@@ -63,3 +63,5 @@ Instead of 3-dimensional co-ordinates of $\vec{x} = [x_1, x_2, x_3]$, we use 4-d
 $$\sigma -> (t(\sigma), \vec{x}(\sigma))$$
 
 <diagram here>
+
+The main postulate of special relativity state that 
