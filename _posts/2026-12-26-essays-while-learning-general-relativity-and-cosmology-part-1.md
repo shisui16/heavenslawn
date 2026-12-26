@@ -124,3 +124,19 @@ $$
 m_P \frac{d^2}{dt^2}\vec{O'P} = m_P\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
 = \vec{F}_{other on P} 
 $$
+###Signs of gravity can be reconstructed using tidal stretching
+You may imagine two apples dropped from a great height above the Earth separated by a certain distance. What do you think might happen as they fall to the ground?
+This is called tidal stretching. This happens due to how gravity operates over larger distances. The two apples pulling together or moving towards each other could be explained by an attractive force, or they could be explained by the fact that they are falling in a straight line respectively, but the geometry of the surface(surface would be an abuse of language here) that they fall on is not rectilinear in nature but curved somehow. 
+
+This can inform us of a few things. However, at the moment we will note down the technical version of the equivalence principle that we can see from this and is useful for us - 
+
+> A free-falling observer can use adapted co-ordinates in which the dynamics of point-like bodies that cross their trajectory locally satisfy the laws of special relativity as if there is no gravity.
+
+A most convenient parameter that can be used to label the trajectory of a massive particle using its proper time is defined by - 
+
+$$
+c^2d\tau^2 = - \eta_\mu \nu dx^\mu dx^\nu
+$$
+
+Similarly, Velocities and Accelerations have their own relativistic analogs:
+The 4-velocity $u^\mu = \frac{dx^\mu}{d\tau}$ and the 4-acceleration $a^\mu  = \frac{d^2x^\mu}{d\tau^2}
