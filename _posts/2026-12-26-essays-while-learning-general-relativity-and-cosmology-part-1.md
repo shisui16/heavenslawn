@@ -97,3 +97,23 @@ $$
 m \vec{a} = -m\vec{\nabla} \phi
 $$
 
+We can see this with an actual situation - 
+
+Consider a uniform gravitational field $\vec{g}$ and a free-falling observer $O'$ of origin position $O$ in Newtonian Dynamics.
+
+<Diagram here>
+
+Let $O'$ observe another moving body $P$.
+
+In the inertial frame,
+
+$$
+m_\theta \frac{d^2}{dt^2}\vec{OO'} = m_\theta \vec{g}
+$$
+$$
+m_p \frac{d^2}{dt^2}\vec{OP} = m_p \vec{g} + \vec{F}_{other on P}
+$$ 
+From the perspective of $O'$, P respects the following equation-
+$$
+m_p \frac{d^2}{dt^2}\vec{O'P} = m_p\(\frac{d^2}{dt^2}\vec{OP} - \frac{d^2}{dt^2}\vec{OO'}\)
+= \vec{F}  
