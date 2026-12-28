@@ -198,7 +198,7 @@ Write on answer paper: metric, definition of object, target equation, one conser
 - **Traps:** \(\det U=1\Rightarrow\mathrm{Tr}X=0\) (first order); factor 2 disappears from \(\sigma\) to \(T\); real Lie algebra scalars \(\mathbb R\).
 
 ### Exercise 2.8 — Pauli matrix properties
-- \(\sigma_1=\begin{pmatrix}0&1 \\ 1&0\end{pmatrix}\), \(\sigma_2=\begin{pmatrix}0&-i \\i&0\end{pmatrix}\), \(\sigma_3=\begin{pmatrix}1&0 \\0&-1\end{pmatrix}\).
+- \(\sigma_1=\begin{pmatrix}0&1 \\ 1&0\end{pmatrix}\), \(\sigma_2=\begin{pmatrix}0&-i \\ i&0\end{pmatrix}\), \(\sigma_3=\begin{pmatrix}1&0 \\ 0&-1\end{pmatrix}\).
 - \(\sigma_i^2=I\), \(\sigma_i^\dagger=\sigma_i\), \(\mathrm{Tr}\sigma_i=0\), \(\det\sigma_i=-1\).
 - \([\sigma_i,\sigma_j]=2i\epsilon_{ij}^k\sigma_k\); \(\{\sigma_i,\sigma_j\}=2\delta_{ij}I\).
 - **Traps:** Sign in \(\det\sigma_2\); factor 2 in commutator; don’t confuse \(\sigma_i\) with \(4\times4\) gamma matrices.
